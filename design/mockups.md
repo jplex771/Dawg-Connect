@@ -14,7 +14,7 @@
 
 Upload image to `/images/` and link it below:
 
-`![Group Photo](../images/splash-mockup.jpg)`
+`![Group Photo](../images/Splash.png)`
 
 
 ---
@@ -23,7 +23,7 @@ Upload image to `/images/` and link it below:
 
 Upload image to `/images/` and link it below:
 
-`![Unauthenticated View](../images/non-authenticated.jpg)`
+`![Unauthenticated View](../images/Unauth.png)`
 
 ---
 
@@ -31,7 +31,7 @@ Upload image to `/images/` and link it below:
 
 Upload image to `/images/` and link it below:
 
-`![Authenticated View](../images/authenticated.jpg)`
+`![Authenticated View](../images/Authorized.png)`
 
 
 ---
@@ -40,6 +40,6 @@ Upload image to `/images/` and link it below:
 
 Upload image to `/images/` and link it below:
 
-`![Form View](../images/form-view.jpg)`
+`![Form View](../images/Subject.png)`
 
 ---
