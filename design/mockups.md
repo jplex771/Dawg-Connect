@@ -1,13 +1,13 @@
 # Project_Name_Here
 
 ## Our Group
-- 
-- 
-- 
--
+- Om Inamdar
+- Jean-Pierre
+- Micheal Risher
+- David Uzor 
 
-- class section ( AM or PM )
-- group name 
+- AM 
+- console.log(groupName)
 
 ---
 ## Splash page
