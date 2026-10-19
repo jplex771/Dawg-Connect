@@ -1,8 +1,8 @@
 # Weekly Status Report
 
-**Project Name:**  
-**Group Name:**  
-**Project Manager:**  
+**Project Name:** DawgConnect  
+**Group Name:** console.log(groupName)  
+**Project Manager:** David Uzor  
 
 
 ---
@@ -10,22 +10,32 @@
 ## Group Selfie
 Upload image to `/images/` and link it below:
 
-`![Group Photo](../images/group-selfie.jpg)`
+![Group Photo](../images/GroupPhoto.png)
 
 ---
 ## Progress Summary - **Week #1:**  Monday, October 12th -  Sunday, October 18th
 
 ** What we completed this week:**  
-- 
--  
+- Chose our project: **DawgConnect**, a class forum where UGA students can share course advice, post questions, and share study resources (guides, videos, mini-courses)
+- Assigned team roles: David Uzor (Project Manager), Om Inamdar (Submissions Leader), Michael Risher (GitHub Captain), and Jean-Pierre de la Reza (Communication Leader)
+- Discussed the basic requirements for the app:
+  - Sign up / log in, with routes like the dashboard and post creation protected for logged-in users
+  - Create, edit, and delete posts and resources (CRUD), each tagged with a course and topic
+  - Browse and filter posts by course or topic (e.g. CSCI 4300, Web Development, AI / ML)
+  - Tech stack: React + Next.js (App Router), Next.js API routes, MongoDB + Mongoose, and NextAuth.js
+- Updated the UI mockups for the splash page, the non-authenticated and authenticated views, and the add/edit post form (see `design/mockups.md`)
+- Set up the GitHub repo, the README with team info, and the group photo
 
 ** Issues / blockers encountered:**  
--  
--  
+- Deciding which mockup features are core for the first version and which are stretch goals (e.g. day streaks, notifications, following users, file uploads)
+- No major technical blockers yet, since coding has not started
 
 ** Goals for next week:**  
--  
--  
+- Set up the Next.js project and folder structure (`components`, `models`, API routes)
+- Set up MongoDB and create the first Mongoose models (User, Post)
+- Start building the splash page and navigation bar from the mockups
+- Begin setting up authentication with NextAuth.js
+- Fill in the README sections for API endpoints, database models, and client routes
 
 ---
 
