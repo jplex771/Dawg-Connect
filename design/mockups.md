@@ -14,7 +14,7 @@
 
 Upload image to `/images/` and link it below:
 
-`![Group Photo](../images/GroupPhoto.png)`
+`![Splash Page](../images/Splash.png)`
 
 
 ---
