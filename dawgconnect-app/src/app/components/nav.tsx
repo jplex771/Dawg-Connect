@@ -11,7 +11,7 @@ import { isLoggedIn } from "@app/lib/auth";
 export default function Nav() {
 
     return (
-        <nav className="p-[10] bg-red-100 text-black flex justify-between">
+        <nav className="p-[10] bg-stone-200 text-black flex justify-between">
             <div className="flex gap-5">
                 <Link href='/'>
                     <Image 
