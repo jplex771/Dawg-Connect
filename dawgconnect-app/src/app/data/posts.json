@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "Best way to prep for the first Web Programming project?",
+    "author": "Maya Thompson",
+    "course": "CSCI 4300",
+    "content": "Set up the starter repo early and get comfortable with the request lifecycle before touching the UI.",
+    "meta": "18 replies · 42 helpful",
+    "image": "/images/posts/web-programming.svg"
+  },
+  {
+    "id": 2,
+    "title": "Build a movie recommender from scratch",
+    "author": "Jordan Ellis",
+    "course": "Mini-course",
+    "content": "A 4-part guide covering data cleaning, similarity scores, and a simple React front end.",
+    "meta": "4-part guide · 89 helpful",
+    "image": "/images/posts/movie-recommender.svg"
+  },
+  {
+    "id": 3,
+    "title": "Linear algebra exam two review pack",
+    "author": "Sofia Kim",
+    "course": "MATH 2250",
+    "content": "Review sheet and practice set for eigenvalues, determinants, and vector spaces.",
+    "meta": "PDF + practice set · 4.9 rating",
+    "image": "/images/posts/linear-algebra.svg"
+  }
+]
