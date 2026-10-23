@@ -13,12 +13,14 @@ export default function Nav() {
     return (
         <nav className="p-[10] bg-red-100 text-black flex justify-between">
             <div className="flex gap-5">
-                <Image 
-                    className="rounded-lg"
-                    src="/images/DC-logo-v1.png" 
-                    alt="logo" 
-                    width={50} 
-                    height={50}/>
+                <Link href='/'>
+                    <Image 
+                        className="rounded-lg"
+                        src="/images/DC-logo-v1.png" 
+                        alt="logo" 
+                        width={50} 
+                        height={50}/>
+                </Link>
                 <p>DawgConnect</p>
             </div>
             <ul className="list-none flex gap-[15]">

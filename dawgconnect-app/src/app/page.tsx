@@ -6,7 +6,7 @@ export default function Splash() {
   return (
     <div>
       <Nav />
-      <div className="bg-orange-100 text-black size-full grid gap-8 md:grid-cols-2 md:items-center ">
+      <div className="bg-orange-100 text-black min-h-screen grid gap-8 md:grid-cols-2 md:items-center ">
         <div className="ml-60">
           <h1 className="text-3xl">Dawg Connect</h1>
           <p>Connect with UGA students who have been there. 
