@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { isLoggedIn } from "@app/lib/auth";
 
 
 
@@ -21,8 +22,14 @@ export default function Nav() {
                 <p>DawgConnect</p>
             </div>
             <ul className="list-none flex gap-[15]">
-                <li>Sign in</li>
-                <li>Join DawgConnect</li>
+                {isLoggedIn ? (
+                    <li>Log out</li>
+                ) : (
+                    <>
+                        <li>Sign in</li>
+                        <li>Join DawgConnect</li>
+                    </>
+                )}
             </ul>
         </nav>
     )
