@@ -2,7 +2,8 @@ import Link from "next/link";
 import Nav from "@components/nav";
 import Post, { type PostData } from "@components/post";
 import posts from "@app/data/posts.json";
-import { isLoggedIn, setLoggedIn } from "@app/lib/auth";
+import { isLoggedIn } from "@app/lib/auth";
+import PostButton from "../components/postButton";
 
 export default function HomePage() {
   return (
@@ -19,19 +20,7 @@ export default function HomePage() {
             </h1>
           </div>
 
-          {/* Only logged-in users can create posts */}
-          {isLoggedIn ? (
-            <Link
-              href="/home/create"
-              className="self-start rounded-lg bg-[#ba0c2f] px-5 py-3 font-semibold text-white shadow transition hover:bg-[#9a0a27] md:self-auto"
-            >
-              + New post
-            </Link>
-          ) : (
-            <p className="max-w-sm text-sm text-stone-500">
-              Browse public discussions and resources. Sign in to ask questions and share your own.
-            </p>
-          )}
+          <PostButton />
         </header>
 
         <section className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
