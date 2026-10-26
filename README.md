@@ -11,10 +11,10 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 | Member Name            | GitHub Username      | Role          |
 |------------------------|----------------------|---------------|
-| Om Inamdar             |                      | Submissions Leader  |
-| David Uzor             |                      | Project Manager   |
-| Michael Risher         |                      | GitHub Captain |
-| Jean-Pierre de la Reza | jplex771             | Communication Leader   |
+| Om Inamdar             | OmInamdar1           | Submissions Leader |
+| David Uzor             | Duzor12              | Project Manager    |
+| Michael Risher         | Heliolighte          | GitHub Captain     |
+| Jean-Pierre de la Reza | jplex771             | Communication Leader|
 
 ---
 
