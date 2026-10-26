@@ -9,7 +9,7 @@ export default function LoginButton() {
     const [isloggedIn, setIsLoggedIn] = useState(false);
 
     useEffect(() => {
-        setLoggedIn(true);
+        setLoggedIn(isLoggedIn);
     }, [isLoggedIn]);
 
     const handleLogin = () => {

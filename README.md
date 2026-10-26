@@ -14,7 +14,7 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 | Om Inamdar             |                      | Submissions Leader  |
 | David Uzor             |                      | Project Manager   |
 | Michael Risher         |                      | GitHub Captain |
-| Jean-Pierre de la Reza | jplex771             | Communication Leader   |
+| Jean-Pierre de la Reza | jplex771             | Communication Leader |
 
 ---
 
