@@ -11,19 +11,22 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 | Member Name            | GitHub Username      | Role          |
 |------------------------|----------------------|---------------|
-| Om Inamdar             |                      | Submissions Leader  |
-| David Uzor             |                      | Project Manager   |
-| Michael Risher         |                      | GitHub Captain |
-| Jean-Pierre de la Reza | jplex771             | Communication Leader |
+| Om Inamdar             | OmInamdar1           | Submissions Leader |
+| David Uzor             | Duzor12              | Project Manager    |
+| Michael Risher         | Heliolighte          | GitHub Captain     |
+| Jean-Pierre de la Reza | jplex771             | Communication Leader|
 
 ---
 
 ## Project Features (Example)
 
-- Authentication & Authorization** (login/sign-up, protected routes)  
-- Middleware or Route Protection** for authenticated users  
-- CRUD operations** using a database or API  
-- Responsive UI** & dynamic navigation bar  
+- User Authentication — Login and sign-up pages for user access.
+- Dynamic Navigation — Navigation links for accessing different sections of the application.
+- Home Feed — Displays posts from the application's post data.
+- Create Posts — Provides a form for users to create new posts.
+- Authentication-Based UI — Adjusts certain interface elements based on the user's authentication status.
+- Client-Side Routing — Uses Next.js App Router to navigate between application pages.
+- Reusable Components — Shared components for navigation, forms, and other interface elements.
 
 ---
 
@@ -88,12 +91,12 @@ User
 ## Client Routes (example)
 | Route         | Description       |
 | ------------- | ----------------- |
-| `/`           | Homepage          |
-| `/login`      | User login        |
-| `/dashboard`  | User dashboard    |
-| `/items`      | List of items     |
-| `/items/[id]` | View details page |
-
+| `/`           | Splash Page |
+| `/home`       | Home Page  |
+| `/home/create`| Create Post Page |
+| `/create`     | Create Page |
+| `/authorize/login`| Login Page |
+| `/authorize/join` | Join Page |
 ## Future Improvements
 - what would you like to do next?
 

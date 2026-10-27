@@ -42,16 +42,16 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Week #2:**  Monday, October 19th -  Sunday, October 25th
 
 ** What we completed this week:**  
-- 
--  
+- We completed the initial UI design 
+- We split up work and everybody did there role
 
 ** Issues / blockers encountered:**  
--  
+-  We started really late 
 -  
 
 ** Goals for next week:**  
--  
--  
+-  Tweak some changes regarding sign in/create account errors we saw 
+-  Modify nav bar for authentication
 
 ---
 
