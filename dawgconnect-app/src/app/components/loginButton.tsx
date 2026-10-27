@@ -10,11 +10,14 @@ export default function LoginButton() {
 
     useEffect(() => {
         setLoggedIn(isLoggedIn);
-    }, [isLoggedIn]);
+    }, [isloggedIn]);
 
     const handleLogin = () => {
         console.log("Login button clicked");
-        setIsLoggedIn(true);
+        setIsLoggedIn(() => {
+            setLoggedIn(true);
+            return isLoggedIn;
+        });
         router.push("/home");
     };
 
