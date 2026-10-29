@@ -1,23 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { isLoggedIn, setLoggedIn } from "@app/lib/auth";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useSession } from "@app/context/session-provider"
 
 export default function LoginButton() {
     const router = useRouter();
-    const [isloggedIn, setIsLoggedIn] = useState(false);
+    const { isLoggedIn, login } = useSession();
 
     useEffect(() => {
-        setLoggedIn(isLoggedIn);
-    }, [isloggedIn]);
+    }, [isLoggedIn]);
 
     const handleLogin = () => {
         console.log("Login button clicked");
-        setIsLoggedIn(() => {
-            setLoggedIn(true);
-            return isLoggedIn;
-        });
+        login();
         router.push("/home");
     };
 
