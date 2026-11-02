@@ -58,16 +58,18 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Week #3:**  Monday, October 26th -  Sunday, November 1st
 
 ** What we completed this week:**  
-- 
--  
+- Connected the project to MongoDB
+- Started planning the backend: what data we need to store (users and posts) and which API routes the app will need
+- Fixed the login button bug in the navbar
 
 ** Issues / blockers encountered:**  
--  
--  
+- Deciding how to structure our data (what fields each user and post needs) before building the models
+- The app still uses a fake login switch and sample posts, so the frontend isn't connected to the database yet
 
 ** Goals for next week:**  
--  
--  
+- Create the Mongoose models for users and posts
+- Build API routes to create and fetch posts, and load posts from MongoDB instead of the sample data
+- Start setting up real authentication
 
 ---
 
