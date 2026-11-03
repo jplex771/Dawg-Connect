@@ -1,20 +1,20 @@
 "use client";
 
-import { isLoggedIn, setLoggedIn } from "@app/lib/auth";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useSession } from "../context/session-provider";
 
 export default function LogoutButton() {
     const router = useRouter();
-    const [isloggedIn, setIsLoggedIn] = useState(false);
+    //const [isloggedIn, setIsLoggedIn] = useState(false);
+    const { logout, isLoggedIn } = useSession();
 
     useEffect(() => {
-        setLoggedIn(false);
     }, [isLoggedIn]);
 
     const handleLogout = () => {
         console.log("Logout button clicked");
-        setIsLoggedIn(false);
+        logout();
         router.push("/home");
     };
 
