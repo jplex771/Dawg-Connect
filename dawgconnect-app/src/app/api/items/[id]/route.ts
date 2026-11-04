@@ -1,6 +1,5 @@
 import connectMongoDB from "@/config/mongodb";
 import Item from "@app/models/itemSchema";
-import { useParams } from "next/navigation";
 import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
