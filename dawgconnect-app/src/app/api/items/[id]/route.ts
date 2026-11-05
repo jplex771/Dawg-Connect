@@ -16,3 +16,11 @@ export async function GET(request: Request, { params }: RouterParams) {
     }
     return NextResponse.json({ item }, { status: 200 });
 }
+
+export async function PUT(request: NextRequest, { params }: RouterParams) {
+    const { id } = await params;
+    const { owner, title, description, url } = await request.json();
+
+    connectMongoDB();
+    await Item.findByIdAndUpdate(id, { owner, title, description, url });
+}

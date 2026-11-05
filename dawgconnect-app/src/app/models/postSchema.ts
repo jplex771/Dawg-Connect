@@ -1,6 +1,7 @@
 import mongoose, { Schema, Model } from "mongoose";
 
 export type PostType = {
+    user_id: number;
     title: string;
     course: string;
     topic: string;
@@ -12,6 +13,7 @@ export type PostDoc = mongoose.HydratedDocument<PostType>;
 
 const PostSchema = new Schema<PostType>(
     {
+        user_id: { type: Number, required: true },
         title: { type: String, required: true },
         course: { type: String, required: true },
         topic: { type: String, required: true },
