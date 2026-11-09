@@ -8,7 +8,7 @@ export default function CreatePostPage() {
       <Nav />
       <div className="grid md:grid-cols-[2fr_3fr]">
         <aside className="bg-[#221d1b] px-8 py-12 text-stone-100 md:px-12 md:py-20">
-          <Link href="/home" className="text-sm text-stone-300 hover:text-white">
+          <Link href="/pages/home" className="text-sm text-stone-300 hover:text-white">
             ← Back to home
           </Link>
           <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-[#e0738a]">New post</p>

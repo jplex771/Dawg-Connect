@@ -15,7 +15,7 @@ export default function LogoutButton() {
     const handleLogout = () => {
         console.log("Logout button clicked");
         logout();
-        router.push("/home");
+        router.push("/pages/home");
     };
 
     return (

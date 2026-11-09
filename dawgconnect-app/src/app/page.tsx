@@ -14,7 +14,7 @@ export default function Splash() {
               Share course advice, discover peer-made tutorials,
               and build skills together.
             </p>
-            <Link href="/home">
+            <Link href="/pages/home">
               <p className="bg-red-800 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-red-900">
                 Explore the community
               </p>

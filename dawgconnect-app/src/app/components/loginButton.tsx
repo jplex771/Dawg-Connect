@@ -14,7 +14,7 @@ export default function LoginButton() {
     const handleLogin = () => {
         console.log("Login button clicked");
         login();
-        router.push("/home");
+        router.push("/pages/home");
     };
 
     return (

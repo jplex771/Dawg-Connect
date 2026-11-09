@@ -29,12 +29,12 @@ export default function Nav() {
                     <LogoutButton />
                 ) : (
                     <>
-                        <Link href="/authorize/login">
+                        <Link href="/pages/authorize/login">
                             <p className="bg-stone-500 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-stone-600">
                                Sign in
                             </p>
                         </Link>
-                        <Link href="/authorize/join">
+                        <Link href="/pages/authorize/join">
                             <p className="bg-red-800 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-red-900">
                                Join DawgConnect
                             </p>

@@ -11,7 +11,7 @@ export default function PostButton() {
         {/* Only logged-in users can create posts */}
           {isLoggedIn ? (
             <Link
-              href="/home/create"
+              href="/pages/home/create"
               className="self-start rounded-lg bg-[#ba0c2f] px-5 py-3 font-semibold text-white shadow transition hover:bg-[#9a0a27] md:self-auto"
             >
               + New post

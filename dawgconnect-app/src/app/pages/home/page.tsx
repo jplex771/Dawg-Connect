@@ -4,8 +4,8 @@ import Link from "next/link";
 import Nav from "@components/nav";
 import Post, { type PostData } from "@components/post";
 import posts from "@app/data/posts.json";
-import PostButton from "../components/postButton";
-import { useSession } from "../context/session-provider";
+import PostButton from "../../components/postButton";
+import { useSession } from "../../context/session-provider";
 
 export default function HomePage() {
   const { isLoggedIn } = useSession();
