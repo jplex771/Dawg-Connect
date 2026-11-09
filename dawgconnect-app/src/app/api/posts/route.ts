@@ -1,0 +1,59 @@
+// Endpoints for the post collection:
+//   GET  /api/posts  -> list every post (public)
+//   POST /api/posts  -> create a post (logged-in users only)
+import connectMongoDB from "@/config/mongodb";
+import Post from "@app/models/postSchema";
+import { getCurrentUser } from "@app/lib/currentUser";
+import { validatePost } from "@app/lib/postValidation";
+import { serverError } from "@app/lib/apiErrors";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET() {
+    try {
+        await connectMongoDB();
+        const posts = await Post.find().sort({ createdAt: -1 }); // newest first
+        return NextResponse.json({ posts }, { status: 200 });
+    } catch (error) {
+        return serverError(error);
+    }
+}
+
+export async function POST(request: NextRequest) {
+    try {
+        const user = await getCurrentUser(request);
+        if (!user) {
+            return NextResponse.json(
+                { message: "You must be signed in to create a post" },
+                { status: 401 }
+            );
+        }
+
+        let body: unknown;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                { message: "Request body must be valid JSON" },
+                { status: 400 }
+            );
+        }
+
+        const { data, errors } = validatePost(body);
+        if (errors) {
+            return NextResponse.json(
+                { message: "Please fix the highlighted fields", errors },
+                { status: 400 }
+            );
+        }
+
+        await connectMongoDB();
+        const post = await Post.create({ ...data, user_id: user.id });
+
+        return NextResponse.json(
+            { message: "Post successfully created", post },
+            { status: 201 }
+        );
+    } catch (error) {
+        return serverError(error);
+    }
+}
