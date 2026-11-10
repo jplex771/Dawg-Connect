@@ -76,16 +76,22 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Week #4:**  Monday, November 2nd -  Sunday, November 8th
 
 ** What we completed this week:**  
-- 
--  
+- Created the Mongoose models for users and posts (each post stores the user who made it)
+- Built the posts API: create, view, edit, and delete posts, with checks so only the owner can edit or delete their post
+- Built the users API: create, view, edit, and delete users, with passwords hashed using bcrypt
+- Connected the create post form and home page to the database, so posts now load from MongoDB instead of the sample data
+- Removed the fake login logic, reorganized the page routes, and added a 404 page and a starting post details page
 
 ** Issues / blockers encountered:**  
--  
--  
+- We ended up with two different user models and had to merge down to one
+- Real login isn't connected yet, so the posts API uses a placeholder user for now
+- The post details page breaks the production build (`npm run build`) and needs to be fixed
 
 ** Goals for next week:**  
--  
--  
+- Set up real authentication with NextAuth and tie posts to the logged-in user
+- Finish the post details page and add editing and deleting posts from the UI
+- Fix the build error and test the full app end to end
+- Update the README with our API endpoints and models, then plan the video and presentation
 
 ---
 
