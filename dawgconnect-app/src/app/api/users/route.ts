@@ -1,14 +1,16 @@
 
-import connectMongoDB from "../../../../config/mongodb";
-import User from "../../../models/userSchema";
+import connectMongoDB from "@/config/mongodb";
+import User from "@app/models/userSchema";
 import { NextResponse, NextRequest } from "next/server";
+import bcrypt from "bcryptjs";
 
 // POST: Create a new user
 export async function POST(request: NextRequest) {
-    const { username, password } = await request.json();
+    const { firstName, lastName, username, password, email } = await request.json();
 
     if (
         !username || typeof username !== "string" || !username.trim() ||
+        !email || typeof email !== "string" || !password.trim() ||
         !password || typeof password !== "string" || !password.trim()
     ) {
         return NextResponse.json(
@@ -17,11 +19,16 @@ export async function POST(request: NextRequest) {
         );
     }
 
+    const passwordHash = await bcrypt.hash(password, 10);
+
     await connectMongoDB();
 
     const createdUser = await User.create({
+        first_name: firstName,
+        last_name: lastName,
         username: username.trim(),
-        password: password
+        email: email,
+        password_hash: passwordHash
     });
 
     return NextResponse.json(
