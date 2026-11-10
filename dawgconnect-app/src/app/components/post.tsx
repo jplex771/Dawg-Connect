@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export type PostData = {
-  id: number;
+  id: string; // the post's MongoDB _id
   title: string;
   author: string;
   course: string;

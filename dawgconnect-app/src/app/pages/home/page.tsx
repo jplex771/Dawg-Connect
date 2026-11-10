@@ -1,14 +1,80 @@
 "use client"
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Nav from "@components/nav";
 import Post, { type PostData } from "@components/post";
-import posts from "@app/data/posts.json";
+import type { PostType } from "@app/models/postSchema";
 import PostButton from "../../components/postButton";
 import { useSession } from "../../context/session-provider";
 
+// A post as it comes back from GET /api/posts
+type ApiPost = PostType & { _id: string; createdAt: string };
+
+// Posts don't store a cover image yet, so pick one based on the topic
+const topicImages: Record<string, string> = {
+  "Web Development": "/images/posts/web-programming.svg",
+  "AI / ML": "/images/posts/movie-recommender.svg",
+  "Math Help": "/images/posts/linear-algebra.svg",
+};
+const defaultImage = "/images/posts/web-programming.svg";
+
+// Converts a post from the API into what the Post card displays
+function toPostData(post: ApiPost): PostData {
+  const date = new Date(post.createdAt).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  return {
+    id: post._id,
+    title: post.title,
+    author: `User ${post.user_id}`, // posts only store the author's id for now
+    course: post.course,
+    content: post.description,
+    meta: `${post.topic} · ${date}`,
+    image: topicImages[post.topic] ?? defaultImage,
+  };
+}
+
 export default function HomePage() {
   const { isLoggedIn } = useSession();
+  const [posts, setPosts] = useState<PostData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Load the posts from the API when the page is shown
+  useEffect(() => {
+    let ignore = false; // stops a finished request from updating a page that was left
+
+    async function loadPosts() {
+      try {
+        const response = await fetch("/api/posts");
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        const result: { posts: ApiPost[] } = await response.json();
+        if (!ignore) {
+          setPosts(result.posts.map(toPostData));
+          setError("");
+        }
+      } catch {
+        if (!ignore) {
+          setError("We couldn't load posts right now. Please try again later.");
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadPosts();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#f6f3ee] text-stone-900">
@@ -27,8 +93,20 @@ export default function HomePage() {
           <PostButton />
         </header>
 
+        {isLoading && <p className="mt-10 text-stone-500">Loading posts…</p>}
+
+        {error && (
+          <p role="alert" className="mt-10 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            {error}
+          </p>
+        )}
+
+        {!isLoading && !error && posts.length === 0 && (
+          <p className="mt-10 text-stone-500">No posts yet. Be the first to share something.</p>
+        )}
+
         <section className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {(posts as PostData[]).map((post) => (
+          {posts.map((post) => (
             <Post key={post.id} post={post} />
           ))}
         </section>
