@@ -9,8 +9,10 @@ export async function POST(request: NextRequest) {
     const { firstName, lastName, username, password, email } = await request.json();
 
     if (
+        !firstName || typeof firstName !== "string" || !firstName.trim() ||
+        !lastName || typeof lastName !== "string" || !lastName.trim() ||
         !username || typeof username !== "string" || !username.trim() ||
-        !email || typeof email !== "string" || !password.trim() ||
+        !email || typeof email !== "string" || !email.trim() ||
         !password || typeof password !== "string" || !password.trim()
     ) {
         return NextResponse.json(
@@ -47,7 +49,7 @@ export async function POST(request: NextRequest) {
 export async function GET() {
     await connectMongoDB();
 
-    const users = await User.find().select("-password");
+    const users = await User.find().select("-password_hash");
 
     return NextResponse.json(
         { users },
