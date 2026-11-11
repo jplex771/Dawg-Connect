@@ -1,57 +1,141 @@
-import Nav from "@components/nav"
-import LoginButton from "@components/loginButton";
 
-export default function LoginPage() {
+"use client";
 
-    const signIn = () => {
-        console.log("Sign in button clicked");
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Nav from "@components/nav";
+
+export default function CreateUser() {
+    const router = useRouter();
+
+    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        setError("");
+        setLoading(true);
+
+        try {
+            const response = await fetch("/api/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.message || "Unable to create account.");
+                return;
+            }
+
+            router.push("/pages/authorize/login");
+
+        } catch (error) {
+            console.error(error);
+            setError("Something went wrong. Please try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
-        <div className="min-h-screen bg-[#f6f3ee] text-stone-900">
+        <>
             <Nav />
-            <main className="flex min-h-screen items-center justify-center px-4 py-12">
-                <section className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-                    <h1 className="mb-6 text-center text-2xl font-bold text-gray-900">
+
+            <main className="min-h-screen flex items-center justify-center bg-[#f5f4ef] px-4">
+                <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8">
+
+                    <h1 className="text-2xl font-bold text-center text-gray-900 mb-6">
                         Create an account
                     </h1>
-                    <form className="space-y-5">
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+
                         <div>
                             <label
                                 htmlFor="username"
-                                className="mb-2 block text-sm font-medium text-gray-700"
+                                className="block text-sm text-gray-700 mb-2"
                             >
                                 Username
                             </label>
+
                             <input
                                 id="username"
-                                name="username"
                                 type="text"
-                                autoComplete="username"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
                                 required
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
                             />
                         </div>
+
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="block text-sm text-gray-700 mb-2"
+                            >
+                                Email
+                            </label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
+                                required
+                            />
+                        </div>
+
                         <div>
                             <label
                                 htmlFor="password"
-                                className="mb-2 block text-sm font-medium text-gray-700"
+                                className="block text-sm text-gray-700 mb-2"
                             >
                                 Password
                             </label>
+
                             <input
                                 id="password"
-                                name="password"
                                 type="password"
-                                autoComplete="current-password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
+                                minLength={8}
                                 required
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
                             />
                         </div>
-                        <LoginButton />
+
+                        {error && (
+                            <p className="text-red-600 text-sm" role="alert">
+                                {error}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full bg-[#b0000b] hover:bg-[#900009] text-white font-semibold rounded-md py-2.5 disabled:opacity-60"
+                        >
+                            {loading ? "Creating Account..." : "Create an account"}
+                        </button>
+
                     </form>
-                </section>
+                </div>
             </main>
-        </div>
+        </>
     );
 }
