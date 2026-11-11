@@ -43,7 +43,7 @@ export async function PUT(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
-    const { firstName, lastName, username, email, password } = await request.json();
+    const { username, email, password } = await request.json();
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return NextResponse.json(
@@ -53,8 +53,6 @@ export async function PUT(
     }
 
     if (
-        !firstName || typeof firstName !== "string" || !firstName.trim() ||
-        !lastName || typeof lastName !== "string" || !lastName.trim() ||
         !username || typeof username !== "string" || !username.trim() ||
         !email || typeof email !== "string" || !email.trim() ||
         !password || typeof password !== "string" || !password.trim()
@@ -72,8 +70,6 @@ export async function PUT(
     const updatedUser = await User.findByIdAndUpdate(
         id,
         {
-            first_name: firstName,
-            last_name: lastName,
             username: username.trim(),
             email: email,
             password_hash: passwordHash 

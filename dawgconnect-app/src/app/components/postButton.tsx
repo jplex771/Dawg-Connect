@@ -1,10 +1,10 @@
 'use client'
 
 import Link from "next/link";
-import { useSession } from "../context/session-provider";
+import { useSessionContext } from "../context/session-provider";
 
 export default function PostButton() {
-    const { isLoggedIn } = useSession();
+    const { isLoggedIn } = useSessionContext();
 
     return (
         <div>

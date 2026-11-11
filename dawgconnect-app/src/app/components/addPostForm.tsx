@@ -4,7 +4,7 @@
 
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useSession } from "@app/context/session-provider";
+import { useSessionContext } from "@app/context/session-provider";
 import { PLACEHOLDER_USER_ID, USER_ID_HEADER } from "@app/lib/currentUser";
 import type { PostErrors } from "@app/lib/postValidation";
 
@@ -26,7 +26,7 @@ const errorStyle = "mt-1 text-sm text-red-700";
 
 export default function AddPostForm() {
   const router = useRouter();
-  const { isLoggedIn } = useSession();
+  const { isLoggedIn } = useSessionContext();
   const [newPost, setNewPost] = useState(emptyPost);
   const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
   const [formError, setFormError] = useState(""); // message for the whole form

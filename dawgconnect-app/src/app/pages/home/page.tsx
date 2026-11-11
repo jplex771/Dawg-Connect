@@ -6,7 +6,7 @@ import Nav from "@components/nav";
 import Post, { type PostData } from "@components/post";
 import type { PostType } from "@app/models/postSchema";
 import PostButton from "../../components/postButton";
-import { useSession } from "../../context/session-provider";
+import { useSessionContext } from "../../context/session-provider";
 
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };
@@ -39,7 +39,7 @@ function toPostData(post: ApiPost): PostData {
 }
 
 export default function HomePage() {
-  const { isLoggedIn } = useSession();
+  const { isLoggedIn } = useSessionContext();
   const [posts, setPosts] = useState<PostData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");

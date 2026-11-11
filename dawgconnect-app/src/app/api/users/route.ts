@@ -9,8 +9,6 @@ export async function POST(request: NextRequest) {
     const { firstName, lastName, username, password, email } = await request.json();
 
     if (
-        !firstName || typeof firstName !== "string" || !firstName.trim() ||
-        !lastName || typeof lastName !== "string" || !lastName.trim() ||
         !username || typeof username !== "string" || !username.trim() ||
         !email || typeof email !== "string" || !email.trim() ||
         !password || typeof password !== "string" || !password.trim()
@@ -26,8 +24,6 @@ export async function POST(request: NextRequest) {
     await connectMongoDB();
 
     const createdUser = await User.create({
-        first_name: firstName,
-        last_name: lastName,
         username: username.trim(),
         email: email,
         password_hash: passwordHash

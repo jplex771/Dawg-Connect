@@ -2,11 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useSession } from "@app/context/session-provider"
+import { useSessionContext } from "@app/context/session-provider"
 
 export default function LoginButton() {
     const router = useRouter();
-    const { isLoggedIn, login } = useSession();
+    const { isLoggedIn, login } = useSessionContext();
 
     useEffect(() => {
     }, [isLoggedIn]);

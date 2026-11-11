@@ -2,12 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useSession } from "../context/session-provider";
+import { useSessionContext } from "../context/session-provider";
 
 export default function LogoutButton() {
     const router = useRouter();
     //const [isloggedIn, setIsLoggedIn] = useState(false);
-    const { logout, isLoggedIn } = useSession();
+    const { logout, isLoggedIn } = useSessionContext();
 
     useEffect(() => {
     }, [isLoggedIn]);

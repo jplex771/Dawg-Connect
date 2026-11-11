@@ -4,12 +4,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import LogoutButton from "./logoutButton";
-import { useSession } from "@app/context/session-provider";
+import { useSessionContext } from "@app/context/session-provider";
 
 
 
 export default function Nav() {
-    const { isLoggedIn } = useSession();
+    const { isLoggedIn } = useSessionContext();
 
     return (
         <nav className="p-[10] bg-stone-200 text-black flex justify-between">

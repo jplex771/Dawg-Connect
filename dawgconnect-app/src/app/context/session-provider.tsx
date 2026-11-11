@@ -25,7 +25,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     )
 }
 
-export function useSession() {
+export function useSessionContext() {
     const context = useContext(SessionContext);
     if (!context) {
         throw new Error('useSession must be used within a SessionProvider');
