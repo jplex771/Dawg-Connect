@@ -1,54 +1,135 @@
-import Nav from "@components/nav"
-import LoginButton from "@components/loginButton";
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signIn, getSession } from "next-auth/react";
+import { useSessionContext } from "@app/context/session-provider";
+import Nav from "@components/nav";
 
 export default function LoginPage() {
+    const router = useRouter();
+    const { login } = useSessionContext();
 
-    const signIn = () => {
-        console.log("Sign in button clicked");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        setError("");
+        setLoading(true);
+
+        try {
+            const result = await signIn("credentials", {
+                email,
+                password,
+                redirect: false,
+            });
+
+            if (!result || result.error) {
+                setError("Invalid email or password.");
+                setLoading(false);
+                return;
+            }
+
+            const session = await getSession();
+
+            if (!session?.user) {
+                setError("Unable to retrieve user session.");
+                setLoading(false);
+                return;
+            }
+
+            login({
+                firstName: session.user.name?.split(" ")[0] || "",
+                lastName: session.user.name?.split(" ").slice(1).join(" ") || "",
+                email: session.user.email || email,
+            });
+
+            router.push("/pages/home");     
+
+            const fullName = session.user.name || "";
+            const nameParts = fullName.split(" ");
+
+            login({
+                firstName: nameParts[0] || "",
+                lastName: nameParts.slice(1).join(" "),
+                email: session.user.email || email,
+            });
+
+            router.push("/pages/home");
+
+        } catch (error) {
+            console.error("Login error:", error);
+            setError("Something went wrong. Please try again.");
+            setLoading(false);
+        }
     };
 
     return (
         <div className="min-h-screen bg-[#f6f3ee] text-stone-900">
             <Nav />
+
             <main className="flex min-h-screen items-center justify-center px-4 py-12">
-                <section className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-                    <h1 className="mb-6 text-center text-2xl font-bold text-gray-900">
-                        Sign in
+                <section className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+
+                    <h1 className="mb-2 text-3xl font-bold text-center">
+                        Sign In
                     </h1>
-                    <form className="space-y-5">
+
+                    <p className="mb-8 text-center text-stone-600">
+                        Welcome back to DawgConnect!
+                    </p>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+
                         <div>
-                            <label
-                                htmlFor="username"
-                                className="mb-2 block text-sm font-medium text-gray-700"
-                            >
-                                Username
+                            <label className="mb-2 block font-medium">
+                                Email
                             </label>
+
                             <input
-                                id="username"
-                                name="username"
-                                type="text"
-                                autoComplete="username"
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your email"
                                 required
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-red-700"
                             />
                         </div>
+
                         <div>
-                            <label
-                                htmlFor="password"
-                                className="mb-2 block text-sm font-medium text-gray-700"
-                            >
+                            <label className="mb-2 block font-medium">
                                 Password
                             </label>
+
                             <input
-                                id="password"
-                                name="password"
                                 type="password"
-                                autoComplete="current-password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Enter your password"
                                 required
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-red-700"
                             />
                         </div>
-                        <LoginButton />
+
+                        {error && (
+                            <p className="text-sm text-red-600">
+                                {error}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full rounded-lg bg-red-700 py-3 font-semibold text-white hover:bg-red-800 disabled:opacity-50"
+                        >
+                            {loading ? "Signing in..." : "Sign In"}
+                        </button>
+
                     </form>
                 </section>
             </main>

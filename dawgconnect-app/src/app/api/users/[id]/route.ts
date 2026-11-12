@@ -117,7 +117,7 @@ export async function DELETE(
             { status: 404 }
         );
     }
-
+    
     return NextResponse.json(
         { message: "User deleted successfully" },
         { status: 200 }
