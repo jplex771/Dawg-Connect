@@ -2,7 +2,7 @@ import { signOut } from "@/src/auth";
 import { signIn } from "@/src/auth";
 
 export async function doLogout() {
-  await signOut({ redirectTo: "/" });
+  await signOut({ redirectTo: "/pages/home" });
 }
 
 export async function doCredentialLogin(formData:FormData) {
@@ -13,7 +13,7 @@ export async function doCredentialLogin(formData:FormData) {
     await signIn("credentials", {
       email,
       password,
-      redirect: false, 
+      redirectTo: "/pages/home", 
     });
     return { success: true };
   } catch (error) { // Return error message

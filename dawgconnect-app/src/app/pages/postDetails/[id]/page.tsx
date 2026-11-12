@@ -9,7 +9,10 @@ import Nav from "@/src/app/components/nav"
 export default function PostDetails() {
     const { id } = useParams(); 
     useEffect(() =>{
-        //const postInfo = await fetch("/api/")
+        async function fetchPostDetails {
+            const postInfo = await fetch(`/api/posts/:${id}`);
+            
+        }
     },[])
 
     return (

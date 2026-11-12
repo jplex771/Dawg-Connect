@@ -7,6 +7,7 @@ import Post, { type PostData } from "@components/post";
 import type { PostType } from "@app/models/postSchema";
 import PostButton from "../../components/postButton";
 import { useSessionContext } from "../../context/session-provider";
+import { auth } from "@/src/auth";
 
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };

@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useSessionContext } from "@app/context/session-provider"
+import { auth } from "@/src/auth";
+
+// use doCredentialLogin instead of login()
 
 export default function LoginButton() {
     const router = useRouter();
