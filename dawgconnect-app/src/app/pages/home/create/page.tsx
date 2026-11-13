@@ -3,6 +3,7 @@ import Nav from "@components/nav";
 import AddPostForm from "@components/addPostForm";
 
 export default function CreatePostPage() {
+  
   return (
     <div className="min-h-screen bg-stone-50">
       <Nav />

@@ -3,10 +3,18 @@
 //   POST /api/posts  -> create a post (logged-in users only)
 import connectMongoDB from "@/config/mongodb";
 import Post from "@app/models/postSchema";
-import { getCurrentUser } from "@app/lib/currentUser";
 import { validatePost } from "@app/lib/postValidation";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/src/auth";
+
+const topicImages: Record<string, string> = {
+    "Web Development": "/images/posts/web-programming.svg",
+    "AI / ML": "/images/posts/movie-recommender.svg",
+    "Math Help": "/images/posts/linear-algebra.svg",
+};
+
+const defaultImage = "/images/posts/web-programming.svg";
 
 export async function GET() {
     try {
@@ -20,8 +28,9 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
     try {
-        const user = await getCurrentUser(request);
-        if (!user) {
+        const session = await auth();
+        //const user = await getCurrentUser(request);
+        if (!session?.user) {
             return NextResponse.json(
                 { message: "You must be signed in to create a post" },
                 { status: 401 }
@@ -30,7 +39,7 @@ export async function POST(request: NextRequest) {
 
         let body: unknown;
         try {
-            body = await request.json();
+            body= await request.json();
         } catch {
             return NextResponse.json(
                 { message: "Request body must be valid JSON" },
@@ -47,7 +56,14 @@ export async function POST(request: NextRequest) {
         }
 
         await connectMongoDB();
-        const post = await Post.create({ ...data, user_id: user.id });
+        const post = await Post.create({
+            title: data.title,
+            course: data.course,
+            author: session.user.name ?? session.user.email ?? "Unknown",
+            meta: data.topic,
+            content: data.description,
+            image: topicImages[data.topic] ?? defaultImage,
+        });
 
         return NextResponse.json(
             { message: "Post successfully created", post },

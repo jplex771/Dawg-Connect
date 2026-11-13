@@ -1,23 +1,138 @@
 "use client"
 
-import { useEffect } from "react"
-import { useParams } from "next/navigation"
-import connectMongoDB from "@/config/mongodb"
+import { Suspense, useState, useEffect } from "react"
+import { redirect, useParams } from "next/navigation"
 import { PostData } from "@/src/app/components/post"
+import { getInitials } from "@/src/app/components/post"
+import Button from "@/src/app/components/button"
 import Nav from "@/src/app/components/nav"
+import Image from "next/image"
+import { useSession } from "next-auth/react"
+import { SessionProvider } from "next-auth/react"
 
-export default function PostDetails() {
+export default function PostDetailsPage() {
+    return (
+        <Suspense fallback={<div>Loading post...</div>}>
+            <SessionProvider>
+                <PostDetails/>
+            </SessionProvider>
+        </Suspense>
+    )
+}
+
+
+function PostDetails() {
+    const [ postInfo, setPostInfo ] = useState<PostData | null>(null);
+    const { data: session } = useSession()
     const { id } = useParams(); 
-    useEffect(() =>{
-        async function fetchPostDetails {
-            const postInfo = await fetch(`/api/posts/:${id}`);
-            
+
+    const handleDelete = async () => {
+        if (!id) {
+            return; // make send a message
         }
-    },[])
+        const response = await fetch(`/api/posts/${id}`,
+            {method: "DELETE"}
+        )
+
+        const result = await response.json();
+        
+        if (!response.ok) {
+            console.error(result.message);
+            return
+        }
+        
+        console.log(result.message);
+        redirect("/pages/home");
+    }
+
+    const handleEdit = async () => {
+        redirect(`/pages/postDetails/${id}/edit`)
+    }
+
+    useEffect(() =>{
+        async function fetchPostDetails() {
+            console.log("fetching postData...")
+            const response = await fetch(`/api/posts/${id}`);
+
+            if (!response.ok) {
+                throw new Error(`Request failed with status ${response.status}`);
+            }
+
+            const result = await response.json();
+            const post = result.post;
+
+            setPostInfo({
+                id: post._id.toString(),
+                title: post.title,
+                author: post.author,
+                course: post.course,
+                meta: post.meta,
+                content: post.content,
+                image: post.image,
+            });
+        }
+        if (id) {
+            fetchPostDetails();
+        }
+    },[id])
+
+    if (!postInfo) {
+        return <div>No post found</div>
+    }
 
     return (
         <>
             <Nav/>
+            <div className="bg-white min-h-screen">
+                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm ">
+                        <div className="relative">
+                            <Image
+                            src={postInfo.image}
+                            alt={`${postInfo.course} cover`}
+                            width={600}
+                            height={300}
+                            className="h-36 w-full object-cover"
+                            />
+                            <span className="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#ba0c2f]">
+                            {postInfo.course}
+                            </span>
+                        </div>
+                        <div className="flex justify-between">
+                            <div className="flex flex-col gap-3 p-5">
+                                <div className="flex items-center gap-2 text-sm text-stone-500">
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
+                                        {getInitials(postInfo.author)}
+                                    </span>
+                                    {postInfo.author}
+                                </div>
+                                <h2 className="font-serif text-xl leading-snug text-stone-900">{postInfo.title}</h2>
+                                <p className="text-sm text-stone-600">{postInfo.content}</p>
+                                <p className="text-xs text-stone-400">{postInfo.meta}</p>
+                            </div>
+                            <div>
+                                {// If logged in, and user is the author, show buttons
+                                !!session?.user && session?.user.name === postInfo.author 
+                                ? 
+                                    <Button
+                                        handleClick={handleDelete}
+                                        text="Delete Post"
+                                        />
+                                :
+                                <></>}
+                                {!!session?.user && session.user.name === postInfo.author 
+                                ? 
+                                    <Button
+                                        handleClick={handleEdit}
+                                        text="Edit Post"
+                                        />
+                                :
+                                <></>
+                                }
+                            </div>
+                        </div>
+                        
+                    </article>
+            </div>
         </>
     )
 }

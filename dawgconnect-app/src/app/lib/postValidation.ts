@@ -53,6 +53,7 @@ export function validatePost(body: unknown): ValidationResult {
     }
   }
 
+
   if (!errors.resource_url && !isHttpUrl(data.resource_url)) {
     errors.resource_url = "Resource link must be a valid http or https URL";
   }

@@ -9,6 +9,15 @@ import { validatePost } from "@app/lib/postValidation";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
+import { auth } from "@/src/auth";
+
+const topicImages: Record<string, string> = {
+    "Web Development": "/images/posts/web-programming.svg",
+    "AI / ML": "/images/posts/movie-recommender.svg",
+    "Math Help": "/images/posts/linear-algebra.svg",
+};
+
+const defaultImage = "/images/posts/web-programming.svg";
 
 type RouterParams = {
     params: Promise<{ id: string }>
@@ -44,8 +53,9 @@ export async function GET(request: NextRequest, { params }: RouterParams) {
 
 export async function PUT(request: NextRequest, { params }: RouterParams) {
     try {
-        const user = await getCurrentUser(request);
-        if (!user) {
+        const session = await auth()
+        //const user = await getCurrentUser(request);
+        if (!session?.user) {
             return unauthorized();
         }
 
@@ -77,11 +87,17 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
         if (!post) {
             return notFound();
         }
-        if (post.user_id !== user.id) {
+        if (post.author !== session.user.name) {
             return forbidden();
         }
 
-        post.set(data);
+        post.set({
+            title: data.title,
+            course: data.course,
+            meta: data.topic,
+            content: data.description,
+            image: topicImages[data.topic] ?? defaultImage,
+        });
         await post.save();
 
         return NextResponse.json({ message: "Post updated", post }, { status: 200 });
@@ -92,8 +108,8 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
 
 export async function DELETE(request: NextRequest, { params }: RouterParams) {
     try {
-        const user = await getCurrentUser(request);
-        if (!user) {
+        const session = await auth()
+        if (!session?.user) {
             return unauthorized();
         }
 
@@ -107,7 +123,7 @@ export async function DELETE(request: NextRequest, { params }: RouterParams) {
         if (!post) {
             return notFound();
         }
-        if (post.user_id !== user.id) {
+        if (post.author !== session.user.name) {
             return forbidden();
         }
 

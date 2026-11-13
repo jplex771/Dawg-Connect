@@ -1,24 +1,24 @@
 import mongoose, { Schema, Model } from "mongoose";
 
 export type PostType = {
-    user_id: number;
     title: string;
+    author: string;
     course: string;
-    topic: string;
-    description: string;
-    resource_url?: string;
+    meta: string;
+    content: string;
+    image: string;
 }
 
 export type PostDoc = mongoose.HydratedDocument<PostType>;
 
 const PostSchema = new Schema<PostType>(
     {
-        user_id: { type: Number, required: true },
         title: { type: String, required: true },
+        author: { type: String, required: true },
         course: { type: String, required: true },
-        topic: { type: String, required: true },
-        description: { type: String, required: true },
-        resource_url: { type: String, required: true }
+        meta: { type: String, required: true },
+        content: { type: String, required: true },
+        image: { type: String, required: true }
     },
     { timestamps: true }
 );

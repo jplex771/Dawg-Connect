@@ -9,12 +9,14 @@ import Nav from "@components/nav";
 
 export default function LoginPage() {
     const router = useRouter();
-    const { login } = useSessionContext();
-
+    const { login, currentPage, updateCurrentPage } = useSessionContext();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    // saves page name in sessionContext
+    updateCurrentPage("login");
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -22,7 +24,10 @@ export default function LoginPage() {
         setError("");
         setLoading(true);
 
-        try {
+        try { 
+            // This entire try/catch needs to be replaced with a doCredentialLogin()
+            // Any Error handling functionality should be put in doCredentialLogin()
+
             const result = await signIn("credentials", {
                 email,
                 password,
@@ -41,15 +46,7 @@ export default function LoginPage() {
                 setError("Unable to retrieve user session.");
                 setLoading(false);
                 return;
-            }
-
-            login({
-                firstName: session.user.name?.split(" ")[0] || "",
-                lastName: session.user.name?.split(" ").slice(1).join(" ") || "",
-                email: session.user.email || email,
-            });
-
-            router.push("/pages/home");     
+            }   
 
             const fullName = session.user.name || "";
             const nameParts = fullName.split(" ");

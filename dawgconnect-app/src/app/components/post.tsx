@@ -13,7 +13,7 @@ export type PostData = {
 };
 
 // "Maya Thompson" -> "MT"
-function getInitials(name: string) {
+export function getInitials(name: string) {
   return name
     .split(" ")
     .map((word) => word[0])
@@ -43,7 +43,7 @@ export default function Post({ post }: { post: PostData }) {
         <div className="flex flex-col gap-3 p-5">
           <div className="flex items-center gap-2 text-sm text-stone-500">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
-              {getInitials(post.author)}
+              {post.author !== undefined ? getInitials(post.author) : ''}
             </span>
             {post.author}
           </div>

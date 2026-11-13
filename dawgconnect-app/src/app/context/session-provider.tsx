@@ -4,8 +4,8 @@
 import { createContext, useContext, useState } from "react";
 
 type SessionUser = {
-    firstName?: string;
-    lastName?: string;
+    firstName?: string; // Remove this
+    lastName?: string; // Remove this
     username?: string;
     email: string;
 };
@@ -15,6 +15,8 @@ type SessionContextType = {
     user: SessionUser | null;
     login: (user: SessionUser) => void;
     logout: () => void;
+    currentPage: string
+    updateCurrentPage: (page: string) => void;
 };
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
@@ -22,15 +24,21 @@ const SessionContext = createContext<SessionContextType | undefined>(undefined);
 export function SessionProvider({ children }: { children: React.ReactNode }) {
     const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
     const [user, setUser] = useState<SessionUser | null>(null);
+    const [currentPage, setCurrentPage] = useState("");
 
-    const login = (userInfo: SessionUser) => {
+    const login = (userInfo: SessionUser) => { // Remove this (replace all instances wit doCredentialLogin)
         setUser(userInfo);
         setIsLoggedIn(true);
     };
 
-    const logout = () => {
+    const logout = () => { // Remove this (replace all instances with calls to doLogout)
         setUser(null);
         setIsLoggedIn(false);
+        // Transition to only this
+    };
+
+    const updateCurrentPage = (page: string) => {
+        setCurrentPage(page);
     };
 
     return (
@@ -39,7 +47,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
                 isLoggedIn,
                 user,
                 login,
-                logout
+                logout,
+                currentPage,
+                updateCurrentPage
             }}
         >
             {children}

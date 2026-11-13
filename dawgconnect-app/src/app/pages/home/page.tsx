@@ -12,41 +12,31 @@ import { auth } from "@/src/auth";
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };
 
-// Posts don't store a cover image yet, so pick one based on the topic
-const topicImages: Record<string, string> = {
-  "Web Development": "/images/posts/web-programming.svg",
-  "AI / ML": "/images/posts/movie-recommender.svg",
-  "Math Help": "/images/posts/linear-algebra.svg",
-};
-const defaultImage = "/images/posts/web-programming.svg";
-
 // Converts a post from the API into what the Post card displays
 function toPostData(post: ApiPost): PostData {
-  const date = new Date(post.createdAt).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
   return {
     id: post._id,
     title: post.title,
-    author: `User ${post.user_id}`, // posts only store the author's id for now
+    author: post.author,
     course: post.course,
-    content: post.description,
-    meta: `${post.topic} · ${date}`,
-    image: topicImages[post.topic] ?? defaultImage,
+    content: post.content,
+    meta: post.meta,
+    image: post.image,
   };
 }
 
 export default function HomePage() {
-  const { isLoggedIn } = useSessionContext();
+  const { isLoggedIn, currentPage, updateCurrentPage } = useSessionContext();
   const [posts, setPosts] = useState<PostData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
+  
+  
   // Load the posts from the API when the page is shown
   useEffect(() => {
+    updateCurrentPage("home");
+
     let ignore = false; // stops a finished request from updating a page that was left
 
     async function loadPosts() {
@@ -56,10 +46,20 @@ export default function HomePage() {
           throw new Error(`Request failed with status ${response.status}`);
         }
         const result: { posts: ApiPost[] } = await response.json();
+        console.log("Test table:");
+        console.table(
+          result.posts.map((post) => ({
+            id: post._id,
+            author: post.author,
+            content: post.content,
+            meta: post.meta
+          }))
+        );
         if (!ignore) {
           setPosts(result.posts.map(toPostData));
           setError("");
         }
+       
       } catch {
         if (!ignore) {
           setError("We couldn't load posts right now. Please try again later.");
