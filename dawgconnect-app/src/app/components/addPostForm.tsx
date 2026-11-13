@@ -4,9 +4,9 @@
 
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useSessionContext } from "@app/context/session-provider";
-import { PLACEHOLDER_USER_ID, USER_ID_HEADER } from "@app/lib/currentUser";
 import type { PostErrors } from "@app/lib/postValidation";
+import type { YouTubeVideo } from "@app/lib/youtube";
+import VideoPicker from "@app/components/videoPicker";
 
 // Field names match what the API expects
 const emptyPost = {
@@ -14,7 +14,6 @@ const emptyPost = {
   course: "",
   topic: "",
   description: "",
-  resource_url: "",
 };
 
 const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
@@ -26,8 +25,8 @@ const errorStyle = "mt-1 text-sm text-red-700";
 
 export default function AddPostForm() {
   const router = useRouter();
-  const { isLoggedIn } = useSessionContext();
   const [newPost, setNewPost] = useState(emptyPost);
+  const [video, setVideo] = useState<YouTubeVideo | null>(null); // optional YouTube video
   const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
   const [formError, setFormError] = useState(""); // message for the whole form
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,20 +43,16 @@ export default function AddPostForm() {
     setIsSubmitting(true);
 
     try {
-      const headers: Record<string, string> = { "Content-Type": "application/json" };
-      if (isLoggedIn) {
-        // Temporary: tells the API who is posting until real auth is in place
-        headers[USER_ID_HEADER] = String(PLACEHOLDER_USER_ID);
-      }
-
+      // The session cookie goes along automatically, so the API knows who is posting
       const response = await fetch("/api/posts", {
         method: "POST",
-        headers,
-        body: JSON.stringify(newPost),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...newPost, videoId: video?.videoId ?? null }),
       });
 
       if (response.ok) {
         setNewPost(emptyPost); // clear the form
+        setVideo(null);
         router.push("/pages/home");
         return;
       }
@@ -140,18 +135,11 @@ export default function AddPostForm() {
       </div>
 
       <div>
-        <label htmlFor="resource_url" className="mb-2 block text-sm font-semibold">Resource link</label>
-        <input
-          id="resource_url"
-          name="resource_url"
-          type="url"
-          value={newPost.resource_url}
-          onChange={handleChange}
-          placeholder="https://github.com/your-name/project"
-          className={inputStyle}
-          required
-        />
-        {fieldErrors.resource_url && <p className={errorStyle}>{fieldErrors.resource_url}</p>}
+        <label htmlFor="video-search" className="mb-2 block text-sm font-semibold">
+          YouTube video <span className="font-normal text-stone-500">(optional)</span>
+        </label>
+        <VideoPicker selected={video} onSelect={setVideo} inputStyle={inputStyle} />
+        {fieldErrors.videoId && <p className={errorStyle}>{fieldErrors.videoId}</p>}
       </div>
 
       {formError && (

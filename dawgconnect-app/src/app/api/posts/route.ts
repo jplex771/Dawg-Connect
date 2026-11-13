@@ -4,6 +4,7 @@
 import connectMongoDB from "@/config/mongodb";
 import Post from "@app/models/postSchema";
 import { validatePost } from "@app/lib/postValidation";
+import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/src/auth";
@@ -55,15 +56,14 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const { videoId, ...fields } = data;
+        const { video, errorResponse } = await lookUpPostVideo(videoId);
+        if (errorResponse) {
+            return errorResponse;
+        }
+
         await connectMongoDB();
-        const post = await Post.create({
-            title: data.title,
-            course: data.course,
-            author: session.user.name ?? session.user.email ?? "Unknown",
-            meta: data.topic,
-            content: data.description,
-            image: topicImages[data.topic] ?? defaultImage,
-        });
+        const post = await Post.create({ ...fields, video, author: user.username });
 
         return NextResponse.json(
             { message: "Post successfully created", post },

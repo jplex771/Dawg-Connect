@@ -12,16 +12,24 @@ import { auth } from "@/src/auth";
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };
 
+// Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
+const topicImages: Record<string, string> = {
+  "Web Development": "/images/posts/web-programming.svg",
+  "AI / ML": "/images/posts/movie-recommender.svg",
+  "Math Help": "/images/posts/linear-algebra.svg",
+};
+const defaultImage = "/images/posts/web-programming.svg";
+
 // Converts a post from the API into what the Post card displays
 function toPostData(post: ApiPost): PostData {
   return {
     id: post._id,
     title: post.title,
-    author: post.author,
+    author: post.author ?? "Unknown", // posts made before author was added have none
     course: post.course,
-    content: post.content,
-    meta: post.meta,
-    image: post.image,
+    content: post.description,
+    //meta: `${post.topic} · ${date}`,
+    image: post.video?.thumbnailUrl ?? topicImages[post.topic] ?? defaultImage,
   };
 }
 
@@ -51,8 +59,8 @@ export default function HomePage() {
           result.posts.map((post) => ({
             id: post._id,
             author: post.author,
-            content: post.content,
-            meta: post.meta
+            content: post.description,
+            //meta: post.meta
           }))
         );
         if (!ignore) {

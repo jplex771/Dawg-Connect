@@ -6,6 +6,7 @@ import connectMongoDB from "@/config/mongodb";
 import Post from "@app/models/postSchema";
 import { getCurrentUser } from "@app/lib/currentUser";
 import { validatePost } from "@app/lib/postValidation";
+import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -98,6 +99,18 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
             content: data.description,
             image: topicImages[data.topic] ?? defaultImage,
         });
+        // Keeping the same video skips asking YouTube again
+        const { videoId, ...fields } = data;
+        let video = post.video;
+        if (videoId !== (post.video?.videoId ?? null)) {
+            const lookup = await lookUpPostVideo(videoId);
+            if (lookup.errorResponse) {
+                return lookup.errorResponse;
+            }
+            video = lookup.video;
+        }
+
+        post.set({ ...fields, video });
         await post.save();
 
         return NextResponse.json({ message: "Post updated", post }, { status: 200 });
