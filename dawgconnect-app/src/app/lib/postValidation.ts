@@ -1,13 +1,18 @@
 // Validates the body of a create/update post request.
 // Only the fields listed here are ever saved, so a request cannot sneak in
-// extra fields like user_id.
+// extra fields like author.
+import { isVideoId } from "@app/lib/youtube";
 
-export type PostInput = {
+// Required text fields
+type TextFields = {
   title: string;
   course: string;
   topic: string;
   description: string;
-  resource_url: string;
+};
+
+export type PostInput = TextFields & {
+  videoId: string | null; // YouTube video id, or null for no video
 };
 
 // One message per invalid field, e.g. { title: "Title is required" }
@@ -17,30 +22,20 @@ type ValidationResult =
   | { data: PostInput; errors: null }
   | { data: null; errors: PostErrors };
 
-// Label (for error messages) and max length of each field
-const fields: Record<keyof PostInput, { label: string; maxLength: number }> = {
+// Label (for error messages) and max length of each text field
+const fields: Record<keyof TextFields, { label: string; maxLength: number }> = {
   title: { label: "Title", maxLength: 150 },
   course: { label: "Course", maxLength: 50 },
   topic: { label: "Topic", maxLength: 50 },
   description: { label: "Description", maxLength: 5000 },
-  resource_url: { label: "Resource link", maxLength: 2000 },
 };
-
-function isHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 export function validatePost(body: unknown): ValidationResult {
   const input = (typeof body === "object" && body !== null ? body : {}) as Record<string, unknown>;
-  const data = {} as PostInput;
+  const data = { videoId: null } as PostInput;
   const errors: PostErrors = {};
 
-  for (const name of Object.keys(fields) as (keyof PostInput)[]) {
+  for (const name of Object.keys(fields) as (keyof TextFields)[]) {
     const { label, maxLength } = fields[name];
     const value = input[name];
 
@@ -53,8 +48,13 @@ export function validatePost(body: unknown): ValidationResult {
     }
   }
 
-  if (!errors.resource_url && !isHttpUrl(data.resource_url)) {
-    errors.resource_url = "Resource link must be a valid http or https URL";
+  // The video is optional: leave it out (or send null) for a post without one
+  if (input.videoId !== undefined && input.videoId !== null && input.videoId !== "") {
+    if (isVideoId(input.videoId)) {
+      data.videoId = input.videoId;
+    } else {
+      errors.videoId = "That doesn't look like a YouTube video";
+    }
   }
 
   if (Object.keys(errors).length > 0) {

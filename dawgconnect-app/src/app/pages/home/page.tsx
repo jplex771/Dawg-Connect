@@ -12,7 +12,7 @@ import { auth } from "@/src/auth";
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };
 
-// Posts don't store a cover image yet, so pick one based on the topic
+// Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
 const topicImages: Record<string, string> = {
   "Web Development": "/images/posts/web-programming.svg",
   "AI / ML": "/images/posts/movie-recommender.svg",
@@ -31,11 +31,11 @@ function toPostData(post: ApiPost): PostData {
   return {
     id: post._id,
     title: post.title,
-    author: `User ${post.user_id}`, // posts only store the author's id for now
+    author: post.author ?? "Unknown", // posts made before author was added have none
     course: post.course,
     content: post.description,
     meta: `${post.topic} · ${date}`,
-    image: topicImages[post.topic] ?? defaultImage,
+    image: post.video?.thumbnailUrl ?? topicImages[post.topic] ?? defaultImage,
   };
 }
 

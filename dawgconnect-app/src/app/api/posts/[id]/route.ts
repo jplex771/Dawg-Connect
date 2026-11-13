@@ -6,6 +6,7 @@ import connectMongoDB from "@/config/mongodb";
 import Post from "@app/models/postSchema";
 import { getCurrentUser } from "@app/lib/currentUser";
 import { validatePost } from "@app/lib/postValidation";
+import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest, { params }: RouterParams) {
 
 export async function PUT(request: NextRequest, { params }: RouterParams) {
     try {
-        const user = await getCurrentUser(request);
+        const user = await getCurrentUser();
         if (!user) {
             return unauthorized();
         }
@@ -77,11 +78,22 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
         if (!post) {
             return notFound();
         }
-        if (post.user_id !== user.id) {
+        if (post.author !== user.username) {
             return forbidden();
         }
 
-        post.set(data);
+        // Keeping the same video skips asking YouTube again
+        const { videoId, ...fields } = data;
+        let video = post.video;
+        if (videoId !== (post.video?.videoId ?? null)) {
+            const lookup = await lookUpPostVideo(videoId);
+            if (lookup.errorResponse) {
+                return lookup.errorResponse;
+            }
+            video = lookup.video;
+        }
+
+        post.set({ ...fields, video });
         await post.save();
 
         return NextResponse.json({ message: "Post updated", post }, { status: 200 });
@@ -92,7 +104,7 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
 
 export async function DELETE(request: NextRequest, { params }: RouterParams) {
     try {
-        const user = await getCurrentUser(request);
+        const user = await getCurrentUser();
         if (!user) {
             return unauthorized();
         }
@@ -107,7 +119,7 @@ export async function DELETE(request: NextRequest, { params }: RouterParams) {
         if (!post) {
             return notFound();
         }
-        if (post.user_id !== user.id) {
+        if (post.author !== user.username) {
             return forbidden();
         }
 
