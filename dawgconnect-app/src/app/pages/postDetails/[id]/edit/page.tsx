@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import Nav from "@components/nav";
-import AddPostForm from "@components/addPostForm";
+EditPostForm
 import { useParams } from "next/navigation";
+import EditPostForm from "@/src/app/components/editPostForm";
 
 
 export default function EditPostPage() {
@@ -17,15 +18,12 @@ export default function EditPostPage() {
           <Link href={`/pages/postDetails/${id}`} className="text-sm text-stone-300 hover:text-white">
             ← Back to post
           </Link>
-          <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-[#e0738a]">New post</p>
-          <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Share something worth learning.</h1>
-          <p className="mt-6 text-stone-300">
-            Post a course discussion, a helpful resource, or a peer-led mini-course for other Dawgs.
-          </p>
+          <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-[#e0738a]">Post edit</p>
+          <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Edit your post</h1>
         </aside>
 
         <main className="px-8 py-12 md:px-16 md:py-20">
-          <AddPostForm />
+          <EditPostForm id={`${id}`} />
         </main>
       </div>
     </div>

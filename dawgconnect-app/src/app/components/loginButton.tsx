@@ -3,20 +3,25 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useSessionContext } from "@app/context/session-provider"
-import { auth } from "@/src/auth";
+import { doCredentialLogin } from "../actions";
+
 
 // use doCredentialLogin instead of login()
 
-export default function LoginButton() {
+type loginProp = {
+    formData: FormData;
+}
+
+export default function LoginButton({ formData }: loginProp) {
     const router = useRouter();
     const { isLoggedIn, login } = useSessionContext();
 
     useEffect(() => {
     }, [isLoggedIn]);
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         console.log("Login button clicked");
-        login();
+        await doCredentialLogin(formData);
         router.push("/pages/home");
     };
 

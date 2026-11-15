@@ -7,6 +7,7 @@ import { validatePost } from "@app/lib/postValidation";
 import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "../../lib/currentUser";
 import { auth } from "@/src/auth";
 
 const topicImages: Record<string, string> = {
@@ -29,9 +30,9 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await auth();
-        //const user = await getCurrentUser(request);
-        if (!session?.user) {
+
+        const user = await getCurrentUser();
+        if (!user) {
             return NextResponse.json(
                 { message: "You must be signed in to create a post" },
                 { status: 401 }

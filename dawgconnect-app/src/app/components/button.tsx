@@ -1,10 +1,5 @@
 "use client"
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { useSessionContext } from "@app/context/session-provider"
-import { auth } from "@/src/auth";
-
 type ButtonProp = {
     handleClick: () => void;
     text: string

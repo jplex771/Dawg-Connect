@@ -7,7 +7,6 @@ import Post, { type PostData } from "@components/post";
 import type { PostType } from "@app/models/postSchema";
 import PostButton from "../../components/postButton";
 import { useSessionContext } from "../../context/session-provider";
-import { auth } from "@/src/auth";
 
 // A post as it comes back from GET /api/posts
 type ApiPost = PostType & { _id: string; createdAt: string };
@@ -28,7 +27,7 @@ function toPostData(post: ApiPost): PostData {
     author: post.author ?? "Unknown", // posts made before author was added have none
     course: post.course,
     content: post.description,
-    //meta: `${post.topic} · ${date}`,
+    topic: `${post.topic}`,
     image: post.video?.thumbnailUrl ?? topicImages[post.topic] ?? defaultImage,
   };
 }

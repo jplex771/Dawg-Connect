@@ -1,11 +1,16 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn, getSession } from "next-auth/react";
 import { useSessionContext } from "@app/context/session-provider";
+import { doCredentialLogin } from "@/src/app/actions";
 import Nav from "@components/nav";
+
+
+// ***** Replace first and last name fields with username *****
+
 
 export default function LoginPage() {
     const router = useRouter();
@@ -16,7 +21,9 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
 
     // saves page name in sessionContext
-    updateCurrentPage("login");
+    useEffect(() => {
+        updateCurrentPage("login");
+    })
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -51,7 +58,7 @@ export default function LoginPage() {
             const fullName = session.user.name || "";
             const nameParts = fullName.split(" ");
 
-            login({
+            login({ // replace with doCredentialLogin(formData)
                 firstName: nameParts[0] || "",
                 lastName: nameParts.slice(1).join(" "),
                 email: session.user.email || email,

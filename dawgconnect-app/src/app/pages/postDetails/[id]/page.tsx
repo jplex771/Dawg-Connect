@@ -66,7 +66,7 @@ function PostDetails() {
                 title: post.title,
                 author: post.author,
                 course: post.course,
-                meta: post.meta,
+                topic: post.meta,
                 content: post.content,
                 image: post.image,
             });
@@ -107,7 +107,7 @@ function PostDetails() {
                                 </div>
                                 <h2 className="font-serif text-xl leading-snug text-stone-900">{postInfo.title}</h2>
                                 <p className="text-sm text-stone-600">{postInfo.content}</p>
-                                <p className="text-xs text-stone-400">{postInfo.meta}</p>
+                                <p className="text-xs text-stone-400">{postInfo.topic}</p>
                             </div>
                             <div>
                                 {// If logged in, and user is the author, show buttons

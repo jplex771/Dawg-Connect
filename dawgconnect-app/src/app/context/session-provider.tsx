@@ -17,6 +17,7 @@ type SessionContextType = {
     logout: () => void;
     currentPage: string
     updateCurrentPage: (page: string) => void;
+    //getCurrentPost: (id: string) => void;
 };
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
@@ -40,6 +41,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const updateCurrentPage = (page: string) => {
         setCurrentPage(page);
     };
+
+    //const getCurr
 
     return (
         <SessionContext.Provider
