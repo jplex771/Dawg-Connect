@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect } from "react"
 import { redirect, useParams } from "next/navigation"
-import { PostData } from "@/src/app/components/post"
+import { PostData, ApiPost, toPostData } from "@/src/app/lib/postUtilities"
 import { getInitials } from "@/src/app/components/post"
 import Button from "@/src/app/components/button"
 import Nav from "@/src/app/components/nav"
@@ -58,18 +58,9 @@ function PostDetails() {
                 throw new Error(`Request failed with status ${response.status}`);
             }
 
-            const result = await response.json();
-            const post = result.post;
-
-            setPostInfo({
-                id: post._id.toString(),
-                title: post.title,
-                author: post.author,
-                course: post.course,
-                topic: post.meta,
-                content: post.content,
-                image: post.image,
-            });
+            const result: { post: ApiPost } = await response.json();
+            
+            setPostInfo(toPostData(result.post));
         }
         if (id) {
             fetchPostDetails();

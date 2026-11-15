@@ -30,7 +30,7 @@ type EditPostFormProp = {
 export default function EditPostForm({ id }: EditPostFormProp) {
     const router = useRouter();
     const [postUpdate, setPostUpdate] = useState(emptyPost);
-    const [currentPost, setCurrentPost] = useState(null);
+    //const [currentPost, setCurrentPost] = useState(null);
     const [video, setVideo] = useState<YouTubeVideo | null>(null); // optional YouTube video
     const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
     const [formError, setFormError] = useState(""); // message for the whole form
@@ -45,6 +45,7 @@ export default function EditPostForm({ id }: EditPostFormProp) {
     const controller = new AbortController();
 
     async function loadPost() {
+        console.log("loadPost called");
         try {
         const response = await fetch(`/api/posts/${id}`, {
             signal: controller.signal,
@@ -83,6 +84,7 @@ export default function EditPostForm({ id }: EditPostFormProp) {
             topic: post.topic,
             description: post.description,
         });
+        console.log(postUpdate); //
         } catch (error) {
         if (controller.signal.aborted) return;
 
@@ -115,8 +117,8 @@ export default function EditPostForm({ id }: EditPostFormProp) {
         });
 
         if (response.ok) {
-            setPostUpdate(emptyPost); // clear the form
-            router.push("/pages/home");
+            //setPostUpdate(emptyPost); // clear the form
+            router.push(`/pages/postDetails/${id}`);
             return;
         }
 

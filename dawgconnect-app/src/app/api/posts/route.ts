@@ -60,6 +60,7 @@ export async function POST(request: NextRequest) {
         const { videoId, ...fields } = data;
         const { video, errorResponse } = await lookUpPostVideo(videoId);
         if (errorResponse) {
+            console.log("error occured assigning the video");
             return errorResponse;
         }
 

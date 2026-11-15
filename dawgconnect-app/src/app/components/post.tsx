@@ -1,16 +1,9 @@
 // Defines what each post is rendered as: cover image, course tag, author, title, and content
 import Image from "next/image";
 import Link from "next/link";
+import { PostData } from "../lib/postUtilities";
 
-export type PostData = {
-  id: string; // the post's MongoDB _id
-  title: string;
-  author: string;
-  course: string;
-  content: string;
-  topic: string;
-  image: string;
-};
+
 
 // "Maya Thompson" -> "MT"
 export function getInitials(name: string) {

@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import Nav from "@components/nav";
-EditPostForm
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import EditPostForm from "@/src/app/components/editPostForm";
 
 
 export default function EditPostPage() {
-  const { id } = useParams(); 
+  return (
+    <Suspense fallback={<p>Loading edit page…</p>}>
+      <EditPostContent />
+    </Suspense>
+  );
+
+}
+
+function EditPostContent() {
+  const { id } = useParams<{ id: string }>(); 
 
   return (
     <div className="min-h-screen bg-stone-50">
@@ -23,7 +32,7 @@ export default function EditPostPage() {
         </aside>
 
         <main className="px-8 py-12 md:px-16 md:py-20">
-          <EditPostForm id={`${id}`} />
+          <EditPostForm id={id} />
         </main>
       </div>
     </div>
