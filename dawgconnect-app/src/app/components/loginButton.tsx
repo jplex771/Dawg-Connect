@@ -1,33 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { useSessionContext } from "@app/context/session-provider"
-import { doCredentialLogin } from "../actions";
 
-
-// use doCredentialLogin instead of login()
-
-type loginProp = {
+type LoginProp = {
     formData: FormData;
-}
+};
 
-export default function LoginButton({ formData }: loginProp) {
+export default function LoginButton({ formData }: LoginProp) {
     const router = useRouter();
-    const { isLoggedIn, login } = useSessionContext();
 
-    useEffect(() => {
-    }, [isLoggedIn]);
-
-    const handleLogin = async () => {
-        console.log("Login button clicked");
-        await doCredentialLogin(formData);
-        router.push("/pages/home");
+    const handleLogin = () => {
+        router.push("/pages/authorize/login");
     };
 
     return (
         <button
-            type="submit"
+            type="button"
             className="w-full rounded-md bg-red-800 px-4 py-2 font-semibold text-white hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
             onClick={handleLogin}
         >
