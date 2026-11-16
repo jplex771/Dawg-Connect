@@ -5,19 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import LogoutButton from "./logoutButton";
 import Button from "./button";
-import { redirect } from "next/navigation";
-import { useEffect, useState } from "react";
 import { useSessionContext } from "@app/context/session-provider";
+import { usePathname, useRouter } from "next/navigation";
 
 
 export default function Nav() {
-    const { isLoggedIn, currentPage } = useSessionContext();
-    const [ isAtHome, setIsAtHome ] = useState<Boolean>(false);
+    const { isLoggedIn } = useSessionContext();
+    const pathname = usePathname();
+    const router = useRouter()
     
-    useEffect(() => {
-        setIsAtHome(currentPage === "home");
-    }, [])
-    //const isAtHome = () => currentPage === "home";
+    const isAtHome = pathname === "/pages/home"
 
     return (
         <nav className="p-[10] bg-stone-200 text-black flex justify-between">
@@ -50,13 +47,11 @@ export default function Nav() {
                         </Link>
                     </>
                 )}
-                {!isAtHome ?
+                {!isAtHome &&
                     <Button
-                    handleClick={() => redirect("/pages/home")}
-                    text="Back to Home"
+                        handleClick={() => router.push("/pages/home")}
+                        text="Home"
                     />
-                    :
-                    <></>
                 }
             </ul>
         </nav>

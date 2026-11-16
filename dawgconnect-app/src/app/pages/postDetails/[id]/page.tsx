@@ -92,49 +92,48 @@ function PostDetails() {
                             </span>
                         </div>
                         <div className="flex justify-between">
-                            <div className="flex flex-col gap-3 p-5">
-                                <div className="flex items-center gap-2 text-sm text-stone-500">
-                                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
-                                        {getInitials(postInfo.author)}
-                                    </span>
-                                    {postInfo.author}
+                            <section className="flex justify-between flex-wrap">
+                                <div className="flex flex-col gap-3 p-5">
+                                    <div className="flex items-center gap-2 text-sm text-stone-500">
+                                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
+                                            {getInitials(postInfo.author)}
+                                        </span>
+                                        {postInfo.author}
+                                    </div>
+                                    <h2 className="font-serif text-xl leading-snug text-stone-900">{postInfo.title}</h2>
+                                    <p className="text-sm text-stone-600">{postInfo.description}</p>
+                                    <p className="text-xs text-stone-400">{postInfo.topic}</p>
                                 </div>
-                                <h2 className="font-serif text-xl leading-snug text-stone-900">{postInfo.title}</h2>
-                                <p className="text-sm text-stone-600">{postInfo.description}</p>
-                                <p className="text-xs text-stone-400">{postInfo.topic}</p>
-                            </div>
-                            <div>
-                                {// If logged in, and user is the author, show buttons
-                                !!session?.user && session?.user.name === postInfo.author 
-                                ? 
-                                    <Button
-                                        handleClick={handleDelete}
-                                        text="Delete Post"
+                                {postInfo.video && (
+                                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                                        <iframe
+                                            className="h-96 w-80% m-1 rounded-2xl border border-stone-200"
+                                            src={`https://www.youtube.com/embed/${postInfo.video.videoId}`}
+                                            title={postInfo.video.title}
+                                            allowFullScreen
                                         />
-                                :
-                                <></>}
-                                {!!session?.user && session.user.name === postInfo.author 
-                                ? 
+                                    </article>
+                                )}
+                            </section>
+                            
+                            {// If logged in, and user is the author, show buttons
+                            !!session?.user && session?.user.name === postInfo.author 
+                            ? 
+                                <div className="bg-stone-100 flex flex-col gap-1 p-2 min-w-35">
                                     <Button
                                         handleClick={handleEdit}
                                         text="Edit Post"
                                         />
-                                :
-                                <></>
-                                }
-                            </div>
+                                    <Button
+                                        handleClick={handleDelete}
+                                        text="Delete Post"
+                                        />
+
+                                </div>
+                            : null }
                         </div>
                     </article>
-                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-                        {postInfo.video && (
-                            <iframe
-                                className="h-96 w-80% m-1 rounded-2xl border border-stone-200"
-                                src={`https://www.youtube.com/embed/${postInfo.video.videoId}`}
-                                title={postInfo.video.title}
-                                allowFullScreen
-                            />
-                        )}
-                    </article>
+                    
                     
             </div>
         </>
