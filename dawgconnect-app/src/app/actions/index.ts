@@ -1,34 +1,25 @@
+"use server"
 
-"use server";
-
-import { signIn, signOut } from "@/src/auth";
-import { AuthError } from "next-auth";
+import { signOut } from "@/src/auth";
+import { signIn } from "@/src/auth";
 
 export async function doLogout() {
-    await signOut({
-        redirectTo: "/pages/home",
-    });
+  await signOut({ redirectTo: "/pages/home" });
 }
 
-export async function doCredentialLogin(formData: FormData) {
-    const email = formData.get("email") as string | null;
-    const password = formData.get("password") as string | null;
+export async function doCredentialLogin(formData:FormData) {
+  const email = formData.get("email") as string | null;
+  const password = formData.get("password") as string | null;
 
-    try {
-        await signIn("credentials", {
-            email,
-            password,
-            redirectTo: "/pages/home",
-        });
-
-        return { success: true };
-
-    } catch (error) {
-        if (error instanceof AuthError) {
-            console.error("Login failed:", error.type);
-            return { success: false };
-        }
-
-        throw error;
-    }
+ try {
+    await signIn("credentials", {
+      email,
+      password,
+      redirectTo: "/pages/home", 
+    });
+    return { success: true };
+  } catch (error) { // Return error message
+    console.error(`Couldn't log in. Error: ${error}`)
+    throw error;
+  }
 }

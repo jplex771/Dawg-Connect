@@ -129,29 +129,22 @@ export async function DELETE(request: NextRequest, { params }: RouterParams) {
         }
 
         const { id } = await params;
-
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return invalidId();
         }
 
         await connectMongoDB();
-
         const post = await Post.findById(id);
-
         if (!post) {
             return notFound();
         }
-
         if (post.author !== session.user.name) {
             return forbidden();
         }
 
         await post.deleteOne();
 
-        return NextResponse.json(
-            { message: "Post deleted" },
-            { status: 200 }
-        );
+        return NextResponse.json({ message: "Post deleted" }, { status: 200 });
     } catch (error) {
         return serverError(error);
     }
