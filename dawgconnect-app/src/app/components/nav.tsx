@@ -7,14 +7,20 @@ import LogoutButton from "./logoutButton";
 import Button from "./button";
 import { useSessionContext } from "@app/context/session-provider";
 import { usePathname, useRouter } from "next/navigation";
+import { doLogout } from "../actions";
 
 
 export default function Nav() {
-    const { isLoggedIn } = useSessionContext();
+    const { isLoggedIn, logout } = useSessionContext();
     const pathname = usePathname();
     const router = useRouter()
     
     const isAtHome = pathname === "/pages/home"
+
+    const handleLogout = () => {
+        logout();
+        doLogout();
+    }
 
     return (
         <nav className="p-[10] bg-stone-200 text-black flex justify-between">
@@ -31,7 +37,11 @@ export default function Nav() {
             </div>
             <ul className="list-none flex gap-[15]">
                 {isLoggedIn ? (
-                    <LogoutButton />
+                    <Button
+                        handleClick={handleLogout}
+                        text="Log out"
+                    />
+
                 ) : (
                     <>
                         
