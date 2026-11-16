@@ -40,9 +40,8 @@ export const {
 
                     return {
                         id: user._id.toString(),
-                        name: [user.firstName, user.lastName]
-                            .filter(Boolean)
-                            .join(" ") || user.username,
+                        // name is the username: posts store it as author and the nav shows it
+                        name: user.username,
                         email: user.email,
                     };
 
