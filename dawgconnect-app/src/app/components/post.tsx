@@ -41,7 +41,7 @@ export default function Post({ post }: { post: PostData }) {
             {post.author}
           </div>
           <h2 className="font-serif text-xl leading-snug text-stone-900">{post.title}</h2>
-          <p className="text-sm text-stone-600">{post.content}</p>
+          <p className="text-sm text-stone-600">{post.description}</p>
           <p className="text-xs text-stone-400">{post.topic}</p>
         </div>
       </article>

@@ -8,8 +8,6 @@ import Button from "./button";
 import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSessionContext } from "@app/context/session-provider";
-import { getSession } from "next-auth/react";
-import { Session } from "next-auth";
 
 
 export default function Nav() {

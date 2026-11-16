@@ -23,7 +23,7 @@ export function toPostData(post: ApiPost): PostData {
     title: post.title,
     author: post.author ?? "Unknown", // posts made before author was added have none
     course: post.course,
-    content: post.description,
+    description: post.description,
     topic: `${post.topic}`,
     image: post.video?.thumbnailUrl ?? topicImages[post.topic] ?? defaultImage,
     video: post.video
@@ -35,7 +35,7 @@ export type PostData = {
   title: string;
   author: string;
   course: string;
-  content: string;
+  description: string;
   topic: string;
   image: string;
   video?: YouTubeVideo;

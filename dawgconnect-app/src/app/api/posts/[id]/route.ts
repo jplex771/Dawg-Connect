@@ -4,7 +4,7 @@
 //   DELETE /api/posts/:id  -> delete a post (its author only)
 import connectMongoDB from "@/config/mongodb";
 import Post from "@app/models/postSchema";
-import { getCurrentUser } from "@app/lib/currentUser";
+import { YouTubeVideo } from "@/src/app/lib/youtube";
 import { validatePost } from "@app/lib/postValidation";
 import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
@@ -92,12 +92,14 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
             return forbidden();
         }
 
+        
+
         post.set({
             title: data.title,
             course: data.course,
-            meta: data.topic,
-            content: data.description,
-            image: topicImages[data.topic] ?? defaultImage,
+            topic: data.topic,
+            description: data.description,
+            image: post.video?.thumbnailUrl ?? topicImages[data.topic] ?? defaultImage,
         });
         // Keeping the same video skips asking YouTube again
         const { videoId, ...fields } = data;

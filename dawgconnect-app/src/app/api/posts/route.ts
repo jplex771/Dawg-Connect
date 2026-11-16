@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
 
         let body: unknown;
         try {
-            body= await request.json();
+            body = await request.json();
         } catch {
             return NextResponse.json(
                 { message: "Request body must be valid JSON" },

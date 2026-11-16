@@ -59,6 +59,9 @@ function PostDetails() {
             }
 
             const result: { post: ApiPost } = await response.json();
+
+            console.log("API post:", result.post);
+            console.log("API video:", result.post.video);
             
             setPostInfo(toPostData(result.post));
         }
@@ -74,8 +77,8 @@ function PostDetails() {
     return (
         <>
             <Nav/>
-            <div className="bg-white min-h-screen">
-                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm ">
+            <div className="bg-white min-h-screen flex flex-col items-center">
+                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm w-full md:w-auto">
                         <div className="relative">
                             <Image
                             src={postInfo.image}
@@ -97,7 +100,7 @@ function PostDetails() {
                                     {postInfo.author}
                                 </div>
                                 <h2 className="font-serif text-xl leading-snug text-stone-900">{postInfo.title}</h2>
-                                <p className="text-sm text-stone-600">{postInfo.content}</p>
+                                <p className="text-sm text-stone-600">{postInfo.description}</p>
                                 <p className="text-xs text-stone-400">{postInfo.topic}</p>
                             </div>
                             <div>
@@ -121,8 +124,18 @@ function PostDetails() {
                                 }
                             </div>
                         </div>
-                        
                     </article>
+                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                        {postInfo.video && (
+                            <iframe
+                                className="h-96 w-80% m-1 rounded-2xl border border-stone-200"
+                                src={`https://www.youtube.com/embed/${postInfo.video.videoId}`}
+                                title={postInfo.video.title}
+                                allowFullScreen
+                            />
+                        )}
+                    </article>
+                    
             </div>
         </>
     )

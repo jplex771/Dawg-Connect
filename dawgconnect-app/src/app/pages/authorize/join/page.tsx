@@ -77,6 +77,7 @@ export default function CreateUser() {
                                 type="text"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
+                                placeholder="Enter your username"
                                 className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
                                 required
                             />
@@ -95,6 +96,7 @@ export default function CreateUser() {
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your email"
                                 className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
                                 required
                             />
@@ -113,6 +115,8 @@ export default function CreateUser() {
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Enter your password"
+
                                 className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
                                 minLength={8}
                                 required

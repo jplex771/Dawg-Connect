@@ -7,13 +7,18 @@ import { useRouter } from "next/navigation";
 import type { PostErrors } from "@app/lib/postValidation";
 import type { YouTubeVideo } from "@app/lib/youtube";
 import VideoPicker from "@app/components/videoPicker";
+import { ApiPost, PostData, toPostData } from "../lib/postUtilities";
 
 // Field names match what the API expects
-const emptyPost = {
-  title: "",
-  course: "",
-  topic: "",
-  description: "",
+const emptyPost: PostData = {
+    id: "",
+    title: "",
+    author: "",
+    course: "",
+    description: "",
+    topic: "",
+    image: "",
+    video: undefined
 };
 
 const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
@@ -29,7 +34,7 @@ type EditPostFormProp = {
 
 export default function EditPostForm({ id }: EditPostFormProp) {
     const router = useRouter();
-    const [postUpdate, setPostUpdate] = useState(emptyPost);
+    const [postUpdate, setPostUpdate] = useState<PostData>(emptyPost);
     //const [currentPost, setCurrentPost] = useState(null);
     const [video, setVideo] = useState<YouTubeVideo | null>(null); // optional YouTube video
     const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
@@ -55,36 +60,13 @@ export default function EditPostForm({ id }: EditPostFormProp) {
             throw new Error("Could not load the post");
         }
 
-        const result: unknown = await response.json();
+        const result: { post: ApiPost } = await response.json();
 
-        if (
-            typeof result !== "object" ||
-            result === null ||
-            !("post" in result)
-        ) {
-            throw new Error("Invalid API response");
-        }
+        const mappedPost = await toPostData(result.post);
 
-        const post = result.post;
+        setPostUpdate(mappedPost);
+        setVideo(result.post.video ?? null);
 
-        if (
-            typeof post !== "object" ||
-            post === null ||
-            !("title" in post) || typeof post.title !== "string" ||
-            !("course" in post) || typeof post.course !== "string" ||
-            !("topic" in post) || typeof post.topic !== "string" ||
-            !("description" in post) || typeof post.description !== "string"
-        ) {
-            throw new Error("The post is missing required fields");
-        }
-
-        setPostUpdate({
-            title: post.title,
-            course: post.course,
-            topic: post.topic,
-            description: post.description,
-        });
-        console.log(postUpdate); //
         } catch (error) {
         if (controller.signal.aborted) return;
 
