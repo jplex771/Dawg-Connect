@@ -1,10 +1,11 @@
 "use client"
 
 import { Suspense, useState, useEffect } from "react"
-import { redirect, useParams } from "next/navigation"
+import { notFound, redirect, useParams } from "next/navigation"
 import { PostData, ApiPost, toPostData } from "@/src/app/lib/postUtilities"
 import { getInitials } from "@/src/app/components/post"
 import Button from "@/src/app/components/button"
+import Card from "@/src/app/components/card"
 import Nav from "@/src/app/components/nav"
 import Image from "next/image"
 import { useSession } from "next-auth/react"
@@ -23,6 +24,7 @@ export default function PostDetailsPage() {
 
 function PostDetails() {
     const [ postInfo, setPostInfo ] = useState<PostData | null>(null);
+    const [ status, setStatus ] = useState<"loading" | "missing" | "error" | "ready">("loading");
     const { data: session } = useSession()
     const { id } = useParams(); 
 
@@ -52,33 +54,56 @@ function PostDetails() {
     useEffect(() =>{
         async function fetchPostDetails() {
             console.log("fetching postData...")
-            const response = await fetch(`/api/posts/${id}`);
-
-            if (!response.ok) {
-                throw new Error(`Request failed with status ${response.status}`);
+            let response: Response;
+            try {
+                response = await fetch(`/api/posts/${id}`);
+            } catch {
+                setStatus("error");
+                return;
             }
 
+            // Bad or deleted id: show the "page not found" screen
+            if (response.status === 400 || response.status === 404) {
+                setStatus("missing");
+                return;
+            }
+            if (!response.ok) {
+                setStatus("error");
+                return;
+            }
             const result: { post: ApiPost } = await response.json();
 
             console.log("API post:", result.post);
             console.log("API video:", result.post.video);
             
             setPostInfo(toPostData(result.post));
+            setStatus("ready");
         }
         if (id) {
             fetchPostDetails();
         }
     },[id])
 
+    if (status === "missing") {
+        notFound();
+    }
+
     if (!postInfo) {
-        return <div>No post found</div>
+        return (
+            <>
+                <Nav/>
+                <p className="p-10 text-stone-500">
+                    {status === "error" ? "We couldn't load this post. Please try again later." : "Loading post…"}
+                </p>
+            </>
+        )
     }
 
     return (
         <>
             <Nav/>
             <div className="bg-white min-h-screen flex flex-col items-center">
-                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm w-full md:w-screen">
+                    <Card className="w-full md:w-screen">
                         <div className="relative">
                             <Image
                             src={postInfo.image}
@@ -92,7 +117,7 @@ function PostDetails() {
                             </span>
                         </div>
                         <div className="flex justify-between">
-                            <section className="flex justify-between flex-wrap">
+                            <section className="flex flex-1 justify-between flex-wrap">
                                 <div className="flex flex-col gap-3 p-5">
                                     <div className="flex items-center gap-2 text-sm text-stone-500">
                                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
@@ -107,7 +132,7 @@ function PostDetails() {
                                 {postInfo.video && (
                                     <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
                                         <iframe
-                                            className="h-96 w-80% m-1 rounded-2xl border border-stone-200"
+                                            className="aspect-video w-full max-w-2xl m-1 rounded-2xl border border-stone-200"
                                             src={`https://www.youtube.com/embed/${postInfo.video.videoId}`}
                                             title={postInfo.video.title}
                                             allowFullScreen
@@ -132,7 +157,7 @@ function PostDetails() {
                                 </div>
                             : null }
                         </div>
-                    </article>
+                    </Card>
                     
                     
             </div>

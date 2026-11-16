@@ -4,6 +4,25 @@ import mongoose from "mongoose";
 import connectMongoDB from "@/config/mongodb";
 import User from "@app/models/userSchema";
 import bcrypt from "bcryptjs";
+import { auth } from "@/src/auth";
+
+// Only the logged-in user can change or delete their own account.
+// Returns an error response to send back, or null if the request is allowed.
+async function checkOwnAccount(id: string) {
+    const session = await auth();
+    if (!session?.user?.email) {
+        return NextResponse.json({ message: "You must be signed in to do that" }, { status: 401 });
+    }
+    await connectMongoDB();
+    const target = await User.findById(id).select("email");
+    if (!target) {
+        return NextResponse.json({ message: "User not found" }, { status: 404 });
+    }
+    if (target.email !== session.user.email) {
+        return NextResponse.json({ message: "You can only change your own account" }, { status: 403 });
+    }
+    return null;
+}
 
 // GET: Retrieve a specific user
 export async function GET(
@@ -50,6 +69,11 @@ export async function PUT(
             { message: "Invalid ID format" },
             { status: 400 }
         );
+    }
+
+    const denied = await checkOwnAccount(id);
+    if (denied) {
+        return denied;
     }
 
     if (
@@ -105,6 +129,11 @@ export async function DELETE(
             { message: "Invalid ID format" },
             { status: 400 }
         );
+    }
+
+    const denied = await checkOwnAccount(id);
+    if (denied) {
+        return denied;
     }
 
     await connectMongoDB();

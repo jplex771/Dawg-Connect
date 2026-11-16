@@ -1,7 +1,9 @@
 // Defines what each post is rendered as: cover image, course tag, author, title, and content
+// (inside a Card, which supplies the box around it)
 import Image from "next/image";
 import Link from "next/link";
 import { PostData } from "../lib/postUtilities";
+import Card from "./card";
 
 
 
@@ -19,7 +21,7 @@ export default function Post({ post }: { post: PostData }) {
 
   return (
     <Link href={postDetailsUrl}>
-      <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <Card className="transition hover:-translate-y-1 hover:shadow-md">
         <div className="relative">
           <Image
             src={post.image}
@@ -44,7 +46,7 @@ export default function Post({ post }: { post: PostData }) {
           <p className="text-sm text-stone-600">{post.description}</p>
           <p className="text-xs text-stone-400">{post.topic}</p>
         </div>
-      </article>
+      </Card>
     </Link>
   );
 }
