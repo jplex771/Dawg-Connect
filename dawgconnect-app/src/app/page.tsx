@@ -7,8 +7,8 @@ export default function Splash() {
     <div>
       <Nav />
       <div className="bg-orange-50 text-black min-h-screen md:content-center">
-        <div className="bg-stone-50 border border-black grid gap-8 md:grid-cols-2 md:items-center md:rounded-l-full md:py-30 md: ml-40">
-          <div className="ml-40">
+        <div className="bg-stone-50 border border-black grid gap-8 p-6 md:grid-cols-2 md:items-center md:rounded-l-full md:py-30 md:ml-40">
+          <div className="flex flex-col gap-4 md:ml-40">
             <h1 className="text-3xl">Dawg Connect</h1>
             <p>Connect with UGA students who have been there. 
               Share course advice, discover peer-made tutorials,
@@ -21,7 +21,7 @@ export default function Splash() {
             </Link>
           </div>
           <Image 
-            className="border-5 border-double border-black"
+            className="border-5 border-double border-black h-auto w-full"
             src="/images/DC-splashPic-placeholder.png" 
             alt="Splash page picture"
             width={800} 
