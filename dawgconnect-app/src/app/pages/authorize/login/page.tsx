@@ -1,23 +1,29 @@
+
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { doCredentialLogin } from "@app/actions";
+import { signIn, getSession } from "next-auth/react";
 import { useSessionContext } from "@app/context/session-provider";
+import { doCredentialLogin } from "@/src/app/actions";
 import Nav from "@components/nav";
+
+
+// ***** Replace first and last name fields with username *****
+
 
 export default function LoginPage() {
     const router = useRouter();
-    const { updateCurrentPage } = useSessionContext();
-
+    const { login, updateCurrentPage } = useSessionContext();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
+    // saves page name in sessionContext
     useEffect(() => {
         updateCurrentPage("login");
-    }, [updateCurrentPage]);
+    })
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -25,20 +31,42 @@ export default function LoginPage() {
         setError("");
         setLoading(true);
 
-        try {
+        try { 
+
             const formData = new FormData();
-            formData.append("email", email);
-            formData.append("password", password);
+            formData.set("email", email);
+            formData.set("password", password);
 
-            const result = await doCredentialLogin(formData);
+            const result = await signIn("credentials", {
+                email,
+                password,
+                redirect: false,
+            });
 
-            if (!result?.success) {
+            if (!result || result.error) {
                 setError("Invalid email or password.");
                 return;
             }
 
+            const session = await getSession();
+
+            if (!session?.user?.email) {
+                setError("Unable to retrieve user session.");
+                return;
+            }
+
+            login({
+                username: session.user.name!,
+                email: session.user.email,
+            });
+
+            // Clear input
+            setEmail("");
+            setPassword("");
+
+
             router.push("/pages/home");
-            router.refresh();
+
         } catch (error) {
             console.error("Login error:", error);
             setError("Something went wrong. Please try again.");
@@ -53,6 +81,7 @@ export default function LoginPage() {
 
             <main className="flex min-h-screen items-center justify-center px-4 py-12">
                 <section className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+
                     <h1 className="mb-2 text-3xl font-bold text-center">
                         Sign In
                     </h1>
@@ -62,13 +91,13 @@ export default function LoginPage() {
                     </p>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
+
                         <div>
                             <label className="mb-2 block font-medium">
                                 Email
                             </label>
 
                             <input
-                                name="email"
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -84,7 +113,6 @@ export default function LoginPage() {
                             </label>
 
                             <input
-                                name="password"
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -107,6 +135,7 @@ export default function LoginPage() {
                         >
                             {loading ? "Signing in..." : "Sign In"}
                         </button>
+
                     </form>
                 </section>
             </main>
