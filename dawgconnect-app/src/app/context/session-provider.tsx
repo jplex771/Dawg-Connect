@@ -4,8 +4,6 @@
 import { createContext, useContext, useState } from "react";
 
 type SessionUser = {
-    firstName?: string; // Remove this
-    lastName?: string; // Remove this
     username?: string;
     email: string;
 };
@@ -17,7 +15,6 @@ type SessionContextType = {
     logout: () => void;
     currentPage: string
     updateCurrentPage: (page: string) => void;
-    //getCurrentPost: (id: string) => void;
 };
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);

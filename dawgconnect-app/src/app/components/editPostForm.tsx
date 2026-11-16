@@ -68,11 +68,11 @@ export default function EditPostForm({ id }: EditPostFormProp) {
         setVideo(result.post.video ?? null);
 
         } catch (error) {
-        if (controller.signal.aborted) return;
+            if (controller.signal.aborted) return;
 
-        setFormError(
-            error instanceof Error ? error.message : "Could not load the post"
-        );
+            setFormError(
+                error instanceof Error ? error.message : "Could not load the post"
+            );
         }
     }
 
@@ -89,29 +89,29 @@ export default function EditPostForm({ id }: EditPostFormProp) {
         setIsSubmitting(true);
 
         try {
-        const response = await fetch(`/api/posts/${id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                ...postUpdate,
-                videoId: video?.videoId ?? null
-            }),
-        });
+            const response = await fetch(`/api/posts/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    ...postUpdate,
+                    videoId: video?.videoId ?? null
+                }),
+            });
 
-        if (response.ok) {
-            //setPostUpdate(emptyPost); // clear the form
-            router.push(`/pages/postDetails/${id}`);
-            return;
-        }
+            if (response.ok) {
+                //setPostUpdate(emptyPost); // clear the form
+                router.push(`/pages/postDetails/${id}`);
+                return;
+            }
 
-        // The API answers errors with { message, errors? }
-        const result = await response.json().catch(() => ({}));
-        setFieldErrors(result.errors ?? {});
-        setFormError(result.message ?? "Could not publish your post edit. Please try again.");
+            // The API answers errors with { message, errors? }
+            const result = await response.json().catch(() => ({}));
+            setFieldErrors(result.errors ?? {});
+            setFormError(result.message ?? "Could not publish your post edit. Please try again.");
         } catch {
-        setFormError("Could not reach the server. Check your connection and try again.");
+            setFormError("Could not reach the server. Check your connection and try again.");
         } finally {
-        setIsSubmitting(false);
+            setIsSubmitting(false);
         }
     }
 

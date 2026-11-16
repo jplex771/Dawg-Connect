@@ -14,7 +14,7 @@ import Nav from "@components/nav";
 
 export default function LoginPage() {
     const router = useRouter();
-    const { login, currentPage, updateCurrentPage } = useSessionContext();
+    const { login, updateCurrentPage } = useSessionContext();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -32,8 +32,10 @@ export default function LoginPage() {
         setLoading(true);
 
         try { 
-            // This entire try/catch needs to be replaced with a doCredentialLogin()
-            // Any Error handling functionality should be put in doCredentialLogin()
+
+            const formData = new FormData();
+            formData.set("email", email);
+            formData.set("password", password);
 
             const result = await signIn("credentials", {
                 email,
@@ -43,32 +45,32 @@ export default function LoginPage() {
 
             if (!result || result.error) {
                 setError("Invalid email or password.");
-                setLoading(false);
                 return;
             }
 
             const session = await getSession();
 
-            if (!session?.user) {
+            if (!session?.user?.email) {
                 setError("Unable to retrieve user session.");
-                setLoading(false);
                 return;
-            }   
+            }
 
-            const fullName = session.user.name || "";
-            const nameParts = fullName.split(" ");
-
-            login({ // replace with doCredentialLogin(formData)
-                firstName: nameParts[0] || "",
-                lastName: nameParts.slice(1).join(" "),
-                email: session.user.email || email,
+            login({
+                username: session.user.name!,
+                email: session.user.email,
             });
+
+            // Clear input
+            setEmail("");
+            setPassword("");
+
 
             router.push("/pages/home");
 
         } catch (error) {
             console.error("Login error:", error);
             setError("Something went wrong. Please try again.");
+        } finally {
             setLoading(false);
         }
     };

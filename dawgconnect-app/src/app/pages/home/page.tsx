@@ -32,15 +32,7 @@ export default function HomePage() {
           throw new Error(`Request failed with status ${response.status}`);
         }
         const result: { posts: ApiPost[] } = await response.json();
-        /*console.log("Test table:");
-        console.table(
-          result.posts.map((post) => ({
-            id: post._id,
-            author: post.author,
-            content: post.description,
-            //meta: post.meta
-          }))
-        );*/
+        
         if (!ignore) {
           setPosts(result.posts.map(toPostData));
           setError("");

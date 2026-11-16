@@ -78,7 +78,7 @@ function PostDetails() {
         <>
             <Nav/>
             <div className="bg-white min-h-screen flex flex-col items-center">
-                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm w-full md:w-auto">
+                    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm w-full md:w-screen">
                         <div className="relative">
                             <Image
                             src={postInfo.image}
