@@ -3,7 +3,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import LogoutButton from "./logoutButton";
 import Button from "./button";
 import { useSessionContext } from "@app/context/session-provider";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,7 +10,7 @@ import { doLogout } from "../actions";
 
 
 export default function Nav() {
-    const { isLoggedIn, logout } = useSessionContext();
+    const { isLoggedIn, isLoading, user, logout } = useSessionContext();
     const pathname = usePathname();
     const router = useRouter()
     
@@ -23,28 +22,33 @@ export default function Nav() {
     }
 
     return (
-        <nav className="p-[10] bg-stone-200 text-black flex justify-between">
-            <div className="flex gap-5">
-                <Link href='/'>
+        <nav className="flex flex-wrap items-center justify-between gap-2 bg-stone-200 p-2 text-black">
+            <div className="flex shrink-0 items-center gap-3">
+                <Link href='/' className="shrink-0">
                     <Image
                         className="rounded-lg"
                         src="/images/DC-logo-v1.png"
                         alt="logo"
                         width={50}
-                        height={50} />
+                        height={50}
+                        style={{ width: 50, height: "auto" }} />
                 </Link>
                 <p>DawgConnect</p>
             </div>
-            <ul className="list-none flex gap-[15]">
-                {isLoggedIn ? (
-                    <Button
-                        handleClick={handleLogout}
-                        text="Log out"
-                    />
-
+            <ul className="flex list-none flex-wrap items-center justify-end gap-2 text-sm sm:gap-4 sm:text-base">
+                {/* Wait for the session check so the buttons don't flicker */}
+                {isLoading ? null : isLoggedIn ? (
+                    <>
+                        <li className="text-stone-700">
+                            Welcome, <span className="font-semibold">{user?.username ?? user?.email}</span>
+                        </li>
+                        <Button
+                            handleClick={handleLogout}
+                            text="Log out"
+                        />
+                    </>
                 ) : (
                     <>
-                        
                         <Link href="/pages/authorize/login">
                             <p className="bg-stone-500 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-stone-600">
                             Sign in

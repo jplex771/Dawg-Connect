@@ -40,9 +40,17 @@ export async function POST(request: NextRequest) {
             { status: 201 }
         );
     } catch (error) {
+        // Mongo error 11000 = the unique username or email is already used
+        if ((error as { code?: number }).code === 11000) {
+            return NextResponse.json(
+                { message: "That username or email is already taken" },
+                { status: 409 }
+            );
+        }
         console.error("Create user error:", error);
         return NextResponse.json(
-            { message: "Unable to create user" }
+            { message: "Unable to create user" },
+            { status: 500 }
         )
     }
     
