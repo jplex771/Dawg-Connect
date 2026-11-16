@@ -10,7 +10,6 @@ import { lookUpPostVideo } from "@app/lib/postVideo";
 import { serverError } from "@app/lib/apiErrors";
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
-import { auth } from "@/src/auth";
 
 const topicImages: Record<string, string> = {
     "Web Development": "/images/posts/web-programming.svg",
@@ -54,9 +53,9 @@ export async function GET(request: NextRequest, { params }: RouterParams) {
 
 export async function PUT(request: NextRequest, { params }: RouterParams) {
     try {
-        const session = await auth()
-        //const user = await getCurrentUser(request);
-        if (!session?.user) {
+        const user = await getCurrentUser();
+
+        if (!user) {
             return unauthorized();
         }
 
@@ -88,7 +87,7 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
         if (!post) {
             return notFound();
         }
-        if (post.author !== session.user.name) {
+        if (post.author !== user.username) {
             return forbidden();
         }
 
@@ -123,28 +122,36 @@ export async function PUT(request: NextRequest, { params }: RouterParams) {
 
 export async function DELETE(request: NextRequest, { params }: RouterParams) {
     try {
-        const session = await auth()
-        if (!session?.user) {
+        const user = await getCurrentUser();
+
+        if (!user) {
             return unauthorized();
         }
 
         const { id } = await params;
+
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return invalidId();
         }
 
         await connectMongoDB();
+
         const post = await Post.findById(id);
+
         if (!post) {
             return notFound();
         }
-        if (post.author !== session.user.name) {
+
+        if (post.author !== user.username) {
             return forbidden();
         }
 
         await post.deleteOne();
 
-        return NextResponse.json({ message: "Post deleted" }, { status: 200 });
+        return NextResponse.json(
+            { message: "Post deleted" },
+            { status: 200 }
+        );
     } catch (error) {
         return serverError(error);
     }

@@ -38,13 +38,19 @@ export const {
 
                     if (!isMatch) return null;
 
+                    const fullName = [
+                        user.first_name,
+                        user.last_name
+                    ]
+                        .filter(Boolean)
+                        .join(" ");
+
                     return {
                         id: user._id.toString(),
-                        // name is the username: posts store it as author and the nav shows it
-                        name: user.username,
+                        name: fullName || user.username,
+                        username: user.username,
                         email: user.email,
                     };
-
                 } catch (error) {
                     console.error("Authentication error:", error);
                     return null;
@@ -52,4 +58,26 @@ export const {
             },
         }),
     ],
+
+    callbacks: {
+        async jwt({ token, user }) {
+            if (user) {
+                token.username = (user as typeof user & {
+                    username?: string;
+                }).username;
+            }
+
+            return token;
+        },
+
+        async session({ session, token }) {
+            if (session.user) {
+                (session.user as typeof session.user & {
+                    username?: string;
+                }).username = token.username as string | undefined;
+            }
+
+            return session;
+        },
+    },
 });
