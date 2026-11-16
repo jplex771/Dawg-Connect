@@ -13,7 +13,7 @@ export default function Nav() {
     const { isLoggedIn } = useSessionContext();
     const pathname = usePathname();
     const router = useRouter()
-    
+
     const isAtHome = pathname === "/pages/home"
 
     return (
@@ -34,17 +34,14 @@ export default function Nav() {
                     <LogoutButton />
                 ) : (
                     <>
-                        
-                        <Link href="/pages/authorize/login">
-                            <p className="bg-stone-500 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-stone-600">
-                            Sign in
-                            </p>
-                        </Link>
-                        <Link href="/pages/authorize/join">
-                            <p className="bg-red-800 text-white text-center rounded-lg p-2 transition-color duration-200 hover:bg-red-900">
-                                Join DawgConnect
-                            </p>
-                        </Link>
+                        <Button
+                            handleClick={() => router.push("/pages/authorize/login")}
+                            text="Sign in"
+                        />
+                        <Button
+                            handleClick={() => router.push("/pages/authorize/join")}
+                            text="Join DawgConnect"
+                        />
                     </>
                 )}
                 {!isAtHome &&
