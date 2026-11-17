@@ -55,10 +55,10 @@ export default function CreateUser() {
         <>
             <Nav />
 
-            <main className="min-h-screen flex items-center justify-center bg-[#f5f4ef] px-4">
-                <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8">
+            <main className="min-h-screen flex items-center justify-center bg-[#f6f3ee] px-4">
+                <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
 
-                    <h1 className="text-2xl font-bold text-center text-gray-900 mb-6">
+                    <h1 className="mb-6 text-center font-serif text-4xl text-stone-900">
                         Create an account
                     </h1>
 
@@ -78,7 +78,7 @@ export default function CreateUser() {
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 placeholder="Enter your username"
-                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none focus:border-[#ba0c2f]"
                                 required
                             />
                         </div>
@@ -97,7 +97,7 @@ export default function CreateUser() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
-                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none focus:border-[#ba0c2f]"
                                 required
                             />
                         </div>
@@ -117,7 +117,7 @@ export default function CreateUser() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter your password"
 
-                                className="w-full border border-gray-300 rounded-md p-2.5 text-gray-900"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 text-stone-900 outline-none focus:border-[#ba0c2f]"
                                 minLength={8}
                                 required
                             />
@@ -132,7 +132,7 @@ export default function CreateUser() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-[#b0000b] hover:bg-[#900009] text-white font-semibold rounded-md py-2.5 disabled:opacity-60"
+                            className="w-full bg-[#ba0c2f] hover:bg-[#9a0a27] text-white font-semibold rounded-md py-2.5 disabled:opacity-60"
                         >
                             {loading ? "Creating Account..." : "Create an account"}
                         </button>

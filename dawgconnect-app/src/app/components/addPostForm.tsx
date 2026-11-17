@@ -16,7 +16,7 @@ const emptyPost = {
   description: "",
 };
 
-const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
+import { topics } from "@app/lib/postUtilities";
 
 const inputStyle =
   "w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-stone-900 outline-none focus:border-[#ba0c2f] focus:ring-2 focus:ring-[#ba0c2f]/20";

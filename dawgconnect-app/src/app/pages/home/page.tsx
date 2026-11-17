@@ -1,15 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Nav from "@components/nav";
 import Post from "../../components/post";
 import { PostData } from "../../lib/postUtilities";
-import type { PostType } from "@app/models/postSchema";
 import PostButton from "../../components/postButton";
 import { useSessionContext } from "../../context/session-provider";
 import { ApiPost, toPostData } from "../../lib/postUtilities";
-
 
 export default function HomePage() {
   const { isLoggedIn, updateCurrentPage, user } = useSessionContext();
@@ -17,8 +14,6 @@ export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  
-  
   // Load the posts from the API when the page is shown
   useEffect(() => {
     updateCurrentPage("home");
@@ -64,7 +59,7 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ba0c2f]">
               {isLoggedIn ? `Welcome back ${user?.username}` : "The UGA learning community"}
             </p>
-            <h1 className="mt-3 font-serif text-4xl md:text-5xl">
+            <h1 className="mt-3 font-serif text-5xl leading-tight md:text-6xl">
               {isLoggedIn ? "See what fellow Dawgs are sharing." : "Discover what Dawgs are learning."}
             </h1>
           </div>

@@ -8,6 +8,9 @@ import { YouTubeVideo } from "./youtube";
 // A post as it comes back from GET /api/posts
 export type ApiPost = PostType & { _id: string; createdAt: string };
 
+// The topics a post can have (used by the create form and the home page filter)
+export const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
+
 // Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
 export const topicImages: Record<string, string> = {
   "Web Development": "/images/posts/web-programming.svg",

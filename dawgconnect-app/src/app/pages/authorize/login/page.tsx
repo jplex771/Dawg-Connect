@@ -80,9 +80,9 @@ export default function LoginPage() {
             <Nav />
 
             <main className="flex min-h-screen items-center justify-center px-4 py-12">
-                <section className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+                <section className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
 
-                    <h1 className="mb-2 text-3xl font-bold text-center">
+                    <h1 className="mb-2 text-center font-serif text-4xl">
                         Sign In
                     </h1>
 
@@ -103,7 +103,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 required
-                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-red-700"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-[#ba0c2f]"
                             />
                         </div>
 
@@ -118,7 +118,7 @@ export default function LoginPage() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter your password"
                                 required
-                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-red-700"
+                                className="w-full rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-[#ba0c2f]"
                             />
                         </div>
 
@@ -131,7 +131,7 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full rounded-lg bg-red-700 py-3 font-semibold text-white hover:bg-red-800 disabled:opacity-50"
+                            className="w-full rounded-lg bg-[#ba0c2f] py-3 font-semibold text-white hover:bg-[#9a0a27] disabled:opacity-50"
                         >
                             {loading ? "Signing in..." : "Sign In"}
                         </button>
