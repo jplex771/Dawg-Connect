@@ -18,29 +18,140 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 ---
 
-## Project Features (Example)
 
-- User Authentication — Login and sign-up pages for user access.
-- Dynamic Navigation — Navigation links for accessing different sections of the application.
-- Home Feed — Displays posts from the application's post data.
-- Create Posts — Provides a form for users to create new posts.
-- Authentication-Based UI — Adjusts certain interface elements based on the user's authentication status.
-- Client-Side Routing — Uses Next.js App Router to navigate between application pages.
-- Reusable Components — Shared components for navigation, forms, and other interface elements.
+## Project Features
+
+- User Authentication — Login and sign-up pages that allow users to create accounts and securely access the application.
+- Dynamic Navigation — Navigation links that allow users to access different sections of DawgConnect.
+- Home Feed — Displays posts from the application's database for students to browse and interact with.
+- Create Posts — Provides a form for authenticated users to create and share new posts.
+- Upvote and Downvote System — Allows users to upvote or downvote posts and change or remove their votes.
+- YouTube API Integration — Integrates the YouTube Data API to search for educational videos and additional learning resources.
+- Authentication-Based UI— Adjusts interface elements and available functionality based on the user's authentication status.
+- Individual Post Pages — Allows users to view individual posts and their associated information.
+- MongoDB Database Integration — Stores and manages user accounts, posts, and voting information.
+- Client-Side Routing — Uses the Next.js App Router to navigate between application pages.
+- Responsive Design — Adapts the application's layout to different screen sizes, including desktop and mobile devices.
+- Reusable Components — Uses shared components for navigation, forms, posts, and other interface elements.
 
 ---
 
 ## Repository Structure
 
 ```
-│── {project-name}
-│   └── src
-│       └── app - App Router pages & API routes
-│            └──   components → list components
-│            └──   models → Mongoose schemas / MongoDB models
-│── design - mockups.md 
-│── images - mockup images, etc.
-└── status - WEEKLY_STATUS.md
+.
+├── dawgconnect-app
+│   ├── AGENTS.md
+│   ├── config
+│   │   └── mongodb.ts
+│   ├── dawgconnect-src.zip
+│   ├── eslint.config.mjs
+│   ├── next-env.d.ts
+│   ├── next.config.ts
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public
+│   │   ├── file.svg
+│   │   ├── globe.svg
+│   │   ├── images
+│   │   │   ├── DC-logo-v1.png
+│   │   │   ├── DC-splashPic-placeholder.png
+│   │   │   └── posts
+│   │   │       ├── linear-algebra.svg
+│   │   │       ├── movie-recommender.svg
+│   │   │       └── web-programming.svg
+│   │   ├── next.svg
+│   │   ├── vercel.svg
+│   │   └── window.svg
+│   ├── README.md
+│   ├── src
+│   │   ├── app
+│   │   │   ├── actions
+│   │   │   │   └── index.ts
+│   │   │   ├── api
+│   │   │   │   ├── auth
+│   │   │   │   │   └── [...nextauth]
+│   │   │   │   │       └── route.ts
+│   │   │   │   ├── posts
+│   │   │   │   │   ├── [id]
+│   │   │   │   │   │   ├── route.ts
+│   │   │   │   │   │   └── vote
+│   │   │   │   │   │       └── route.ts
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── users
+│   │   │   │   │   ├── [id]
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   ├── route.ts
+│   │   │   │   │   └── signup
+│   │   │   │   │       └── route.ts
+│   │   │   │   └── youtube
+│   │   │   │       └── search
+│   │   │   │           └── route.ts
+│   │   │   ├── components
+│   │   │   │   ├── addPostForm.tsx
+│   │   │   │   ├── archRunner.tsx
+│   │   │   │   ├── button.tsx
+│   │   │   │   ├── card.tsx
+│   │   │   │   ├── editPostForm.tsx
+│   │   │   │   ├── loginButton.tsx
+│   │   │   │   ├── nav.tsx
+│   │   │   │   ├── post.tsx
+│   │   │   │   ├── postButton.tsx
+│   │   │   │   ├── postVoting.tsx
+│   │   │   │   └── videoPicker.tsx
+│   │   │   ├── context
+│   │   │   │   └── session-provider.tsx
+│   │   │   ├── favicon.ico
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   ├── lib
+│   │   │   │   ├── apiErrors.ts
+│   │   │   │   ├── currentUser.ts
+│   │   │   │   ├── postUtilities.ts
+│   │   │   │   ├── postValidation.ts
+│   │   │   │   ├── postVideo.ts
+│   │   │   │   └── youtube.ts
+│   │   │   ├── models
+│   │   │   │   ├── itemSchema.ts
+│   │   │   │   ├── postSchema.ts
+│   │   │   │   ├── userSchema.ts
+│   │   │   │   └── voteSchema.ts
+│   │   │   ├── not-found.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── pages
+│   │   │       ├── authorize
+│   │   │       │   ├── join
+│   │   │       │   │   └── page.tsx
+│   │   │       │   └── login
+│   │   │       │       └── page.tsx
+│   │   │       ├── home
+│   │   │       │   ├── create
+│   │   │       │   │   └── page.tsx
+│   │   │       │   └── page.tsx
+│   │   │       └── postDetails
+│   │   │           └── [id]
+│   │   │               ├── edit
+│   │   │               │   └── page.tsx
+│   │   │               └── page.tsx
+│   │   ├── auth.config.ts
+│   │   ├── auth.ts
+│   │   └── proxy.ts
+│   ├── src-submission.zip
+│   ├── tsconfig.json
+│   └── tsconfig.tsbuildinfo
+├── design
+│   └── mockups.md
+├── images
+│   ├── Authorized.png
+│   ├── GroupPhoto.jpeg
+│   ├── GroupPhoto.png
+│   ├── Splash.png
+│   ├── Subject.png
+│   └── Unauth.png
+├── package-lock.json
+├── README.md
+└── status
+    └── WEEKLY_STATUS.md
 
 ```
 
@@ -67,7 +178,7 @@ npm run dev
 The project should now be running at:
     http://localhost:3000
 
-## API Endpoints (Examples – update as you build)
+## API Endpoints
 
 | Method      | Endpoint             | Description            |
 | ----------- | -------------------- | ---------------------- |
@@ -89,7 +200,7 @@ The project should now be running at:
         
 
 
-## Database Models (example)
+## Database Models
 Post
 | Field    | Type   | Description     |
 | -------- | ------ | --------------- |
@@ -106,7 +217,7 @@ Vote
 | username    | String | Username of the user submitting the vote    |
 | value     | String | Vote value (1 for upvote, -1 for downvote) |
 
-## Client Routes (example)
+## Client Routes
 | Route         | Description       |
 | ------------- | ----------------- |
 | `/`           | Splash Page |
@@ -118,7 +229,6 @@ Vote
 | `/home`           | Authenticated user dashboard |
 
 ## Future Improvements
-- what would you like to do next?
 - Implement a commenting system for posts to encourage student discussions.
 - Add notifications for replies and interactions.
 - Improve the user profile system with additional customization.
