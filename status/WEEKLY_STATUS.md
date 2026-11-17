@@ -98,8 +98,13 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Final Week:**  Monday, November 9th -  Sunday, November 15th
 
 ** What we completed this week:**  
-- 
--  
+- Created the PostDetails page with edit and delete logic.
+- Edit and delete post functionality is only accessible to the author of the post.
+- Implemented authentication logic for functional user sign in which creates a user session cookie. The cookie is deleted on log out.
+- Refactored the navbar to show a welcome message to indicate that the user is signed in.
+- A general button component was created and used to replace many of the buttons for consistancy and versitility.
+- YouTube Data API was connected, and a video search function was added to the createPost page allowing one video to be attached to each post. Video data (if present) is stored in the post information, and is present in the post and post details page.
+
 
 ** Issues / blockers encountered:**  
 -  
