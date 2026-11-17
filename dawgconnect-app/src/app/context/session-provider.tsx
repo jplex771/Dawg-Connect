@@ -70,22 +70,20 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <Suspense fallback={(<p>Loading...</p>)}>
-            <SessionContext.Provider
-                value={{
-                    isLoggedIn,
-                    isLoading,
-                    user,
-                    login,
-                    logout,
-                    currentPage,
-                    updateCurrentPage
-                }}
-            >
-                {children}
-            </SessionContext.Provider>
-        </Suspense>
-        
+        <SessionContext.Provider
+            value={{
+                isLoggedIn,
+                isLoading,
+                user,
+                login,
+                logout,
+                currentPage,
+                updateCurrentPage
+            }}
+        >
+            {children}
+        </SessionContext.Provider>
+    
     );
 }
 

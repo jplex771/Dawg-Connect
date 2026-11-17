@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif, Geist_Mono } from "next/font/google";
 import { SessionProvider } from "@app/context/session-provider";
+import { Suspense } from "react";
 import "./globals.css";
 
 // Body text
@@ -36,9 +37,11 @@ export default function RootLayout({
       className={`${dmSans.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SessionProvider>
-          {children}
-        </SessionProvider>
+        <Suspense fallback={(<p>Loading...</p>)}>
+          <SessionProvider>
+            {children}
+          </SessionProvider>
+        </Suspense>
       </body>
     </html>
   );
