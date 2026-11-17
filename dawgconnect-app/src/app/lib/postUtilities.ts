@@ -9,7 +9,7 @@ import { YouTubeVideo } from "./youtube";
 export type ApiPost = PostType & { _id: string; createdAt: string };
 
 // The topics a post can have (used by the create form and the home page filter)
-export const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
+export const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help", "English", "Engineering", "Biological Sciences", "Social Studies", "Business", "World Languages", "Computer Science"];
 
 // Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
 export const topicImages: Record<string, string> = {
