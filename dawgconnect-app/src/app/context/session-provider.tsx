@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getSession } from "next-auth/react";
+import { Suspense } from "react";
 
 type SessionUser = {
     username?: string;
@@ -69,19 +70,22 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <SessionContext.Provider
-            value={{
-                isLoggedIn,
-                isLoading,
-                user,
-                login,
-                logout,
-                currentPage,
-                updateCurrentPage
-            }}
-        >
-            {children}
-        </SessionContext.Provider>
+        <Suspense fallback={(<p>Loading...</p>)}>
+            <SessionContext.Provider
+                value={{
+                    isLoggedIn,
+                    isLoading,
+                    user,
+                    login,
+                    logout,
+                    currentPage,
+                    updateCurrentPage
+                }}
+            >
+                {children}
+            </SessionContext.Provider>
+        </Suspense>
+        
     );
 }
 
