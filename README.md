@@ -116,12 +116,14 @@ Vote
 | `/authorize/login`| Login Page |
 | `/authorize/join` | Join Page |
 | `/home`           | Authenticated user dashboard |
+
 ## Future Improvements
 - what would you like to do next?
 - Implement a commenting system for posts to encourage student discussions.
 - Add notifications for replies and interactions.
 - Improve the user profile system with additional customization.
 - Improve overall application performance and user experience.
+- Throughout this project, our team was able to build DawgConnect into a working platform where UGA students can create posts, interact with other students, and share information. We worked on features such as user login and signup, creating and managing posts, and upvoting and downvoting posts. One of the biggest challenges was getting everything to work together, especially connecting the frontend to the database and making sure authentication and different features worked properly. We also ran into some issues with debugging, GitHub, and making sure changes made by different team members didn't interfere with each other. Although these problems took some time to figure out, we were able to work through them and get the application running as intended. If we continued working on DawgConnect, we would like to add more features, improve the overall design, and give students more ways to communicate and interact with each other.
 
 ## Acknowledgements
 - kudos to ....
