@@ -8,6 +8,7 @@ import type { PostErrors } from "@app/lib/postValidation";
 import type { YouTubeVideo } from "@app/lib/youtube";
 import VideoPicker from "@app/components/videoPicker";
 import { ApiPost, PostData, toPostData } from "../lib/postUtilities";
+import { topics } from "../lib/postUtilities";
 
 // Field names match what the API expects
 const emptyPost: PostData = {
@@ -20,8 +21,6 @@ const emptyPost: PostData = {
     image: "",
     video: undefined
 };
-
-const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help"];
 
 const inputStyle =
   "w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-stone-900 outline-none focus:border-[#ba0c2f] focus:ring-2 focus:ring-[#ba0c2f]/20";

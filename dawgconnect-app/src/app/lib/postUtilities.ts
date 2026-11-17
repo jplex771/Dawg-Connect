@@ -9,15 +9,20 @@ import { YouTubeVideo } from "./youtube";
 export type ApiPost = PostType & { _id: string; createdAt: string };
 
 // The topics a post can have (used by the create form and the home page filter)
-export const topics = ["Web Development", "AI / ML", "Cybersecurity", "Math Help", "English", "Engineering", "Biological Sciences", "Social Studies", "Business", "World Languages", "Computer Science"];
+export const topics = ["Biological Sciences", "Business", "Computer Science", "English", "Engineering", "Math Help", "Social Studies", "World Languages"];
 
 // Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
 export const topicImages: Record<string, string> = {
-  "Web Development": "/images/posts/web-programming.svg",
-  "AI / ML": "/images/posts/movie-recommender.svg",
-  "Math Help": "/images/posts/linear-algebra.svg",
+  "Computer Science": "/images/posts/post-bg-grey.png",
+  "English": "/images/posts/post-bg-red.png",
+  "Math Help": "/images/posts/post-bg-dblue.png",
+  "Engineering": "/images/posts/post-bg-dblue.png",
+  "Biological Sciences": "/images/posts/post-bg-green.png",
+  "Social Studies": "/images/posts/post-bg-gold.png",
+  "Business": "/images/posts/post-bg-grey.png",
+  "World Languages": "/images/posts/post-bg-red.png"
 };
-const defaultImage = "/images/posts/web-programming.svg";
+const defaultImage = "/images/posts/post-bg-red.png";
 
 // Converts a post from the API into what the Post card displays
 export function toPostData(post: ApiPost): PostData {
