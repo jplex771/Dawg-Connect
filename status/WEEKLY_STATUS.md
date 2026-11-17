@@ -117,6 +117,7 @@ Upload image to `/images/` and link it below:
 - Demonstrate the YouTube video search integration and show how an attached video appears within a post.
 - Verify that all major features work correctly before recording the final demonstration.
 - Ensure the demonstration follows the required project rubric.
+
 ** Presentation preparation plans:**  
 -  Finalize and review the README documentation.
 - Verify that the application runs correctly and that MongoDB collections contain the expected data.

@@ -21,8 +21,11 @@ export default function HomePage() {
     let ignore = false; // stops a finished request from updating a page that was left
 
     async function loadPosts() {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 10000);
+
       try {
-        const response = await fetch("/api/posts");
+        const response = await fetch("/api/posts", { signal: controller.signal });
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
         }
@@ -38,6 +41,7 @@ export default function HomePage() {
           setError("We couldn't load posts right now. Please try again later.");
         }
       } finally {
+        window.clearTimeout(timeout);
         if (!ignore) {
           setIsLoading(false);
         }

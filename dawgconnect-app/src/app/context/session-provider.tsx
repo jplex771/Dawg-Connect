@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getSession } from "next-auth/react";
-import { Suspense } from "react";
 
 type SessionUser = {
     username?: string;
@@ -34,7 +33,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     // all show the right state.
     useEffect(() => {
         let ignore = false;
-        getSession()
+        // A broken auth endpoint should not permanently hide the navigation.
+        const sessionRequest = getSession();
+        const timeout = new Promise<null>((resolve) => {
+            window.setTimeout(() => resolve(null), 5000);
+        });
+
+        Promise.race([sessionRequest, timeout])
             .then((session) => {
                 if (ignore) return;
                 if (session?.user?.email) {
@@ -45,7 +50,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
                     setIsLoggedIn(false);
                 }
             })
-            .catch(() => {})
+            .catch(() => {
+                if (!ignore) {
+                    setUser(null);
+                    setIsLoggedIn(false);
+                }
+            })
             .finally(() => {
                 if (!ignore) setIsLoading(false);
             });
