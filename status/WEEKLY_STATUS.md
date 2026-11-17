@@ -107,8 +107,8 @@ Upload image to `/images/` and link it below:
 
 
 ** Issues / blockers encountered:**  
--  
--  
+-  We had a bug with the home button visibility and had to refactor the logic method.
+- At one point we 
 
 ** Video preparation plans:**  
 -  
