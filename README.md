@@ -71,22 +71,40 @@ The project should now be running at:
 
 | Method      | Endpoint             | Description            |
 | ----------- | -------------------- | ---------------------- |
-| GET         | /api/items           | Fetch all items        |
-| POST        | /api/items           | Create a new item      |
-| GET         | /api/items/[id]      | Get item by ID         |
-| PUT         | /api/items/[id]      | Update item by ID      |
-| DELETE      | /api/items/[id]      | Delete item by ID 
-| ...         | ...                  | ... 
-| ...         | ...                  | ...                    |
+| GET         | /api/posts           | Retrieves all posts.    |
+| POST        | /api/posts           | Creates a new post.      |
+| GET         | /api/posts/[id]      | Retrieves a specific post by ID.         |
+| PUT/PATCH   | /api/posts/[id]      | Updates an existing post.     |
+| DELETE      | /api/items/[id]      | Deletes a post.      |
+| GET         | /api/posts/[id]/vote |  Retrieves upvote and downvote counts and the current user's vote.                   |
+| POST        | /api/posts/[id]/vote | Creates, changes, or removes a user's vote.                    |
+| GET         | /api/users           | Retrieves user information.                    |
+| POST        | /api/users           | Handles user-related creation requests.                    |
+| POST        | /api/users/signup    | Registers a new user account.                    |
+| GET         | /api/users/[id]      | Retrieves a user by ID.                    |
+| PUT/PATCH   | /api/users/[id]      | Updates user information.                    |
+| Delete      | /api/users/[id]      | Deletes a user by ID.                    |
+| GET/POST    | /api/auth/[...nextauth]| Handles authentication through NextAuth.                    |
+| GET         | /api/youtube/search  | Searches YouTube for videos using the YouTube API.                    |
+        
+
 
 ## Database Models (example)
-User
+Post
 | Field    | Type   | Description     |
 | -------- | ------ | --------------- |
-| name     | String | Full name       |
-| email    | String | Unique email    |
-| role     | String | admin/user/etc. |
-| password | String | Hashed password |
+| author     | String | Username of the user who created the post       |
+| title    | String | Title of the post   |
+| course     | String | UGA course associated with the post |
+| description | String | Details and content of the post |
+| video | String | Associated video information |
+
+Vote
+| Field    | Type   | Description     |
+| -------- | ------ | --------------- |
+| postId     | String | ID of the post being voted on       |
+| username    | String | Username of the user submitting the vote    |
+| value     | String | Vote value (1 for upvote, -1 for downvote) |
 
 ## Client Routes (example)
 | Route         | Description       |
@@ -97,8 +115,13 @@ User
 | `/create`     | Create Page |
 | `/authorize/login`| Login Page |
 | `/authorize/join` | Join Page |
+| `/home`           | Authenticated user dashboard |
 ## Future Improvements
 - what would you like to do next?
+- Implement a commenting system for posts to encourage student discussions.
+- Add notifications for replies and interactions.
+- Improve the user profile system with additional customization.
+- Improve overall application performance and user experience.
 
 ## Acknowledgements
 - kudos to ....
