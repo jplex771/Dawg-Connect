@@ -108,13 +108,22 @@ Upload image to `/images/` and link it below:
 
 ** Issues / blockers encountered:**  
 -  We had a bug with the home button visibility and had to refactor the logic method.
-- At one point we 
+- Experienced authentication and session-management issues that required additional testing and debugging.
+- Encountered Git merge conflicts and synchronization issues while multiple team members were contributing to the same repository.
+- Needed additional testing to ensure post editing, deletion, and voting functionality worked correctly with authenticated users.
 
 ** Video preparation plans:**  
--  
--  
+-  Prepare a demonstration of the application's main features, including registration, login, creating posts, editing posts, and voting.
+- Demonstrate the YouTube video search integration and show how an attached video appears within a post.
+- Verify that all major features work correctly before recording the final demonstration.
+- Ensure the demonstration follows the required project rubric.
 ** Presentation preparation plans:**  
--  
+-  Finalize and review the README documentation.
+- Verify that the application runs correctly and that MongoDB collections contain the expected data.
+- Prepare a demonstration of the application starting as an unauthenticated user and progressing through the authentication process.
+- Demonstrate responsive design by resizing the application between desktop and mobile layouts.
+- Assign presentation responsibilities and ensure each team member understands the features being demonstrated.
+- Perform a final review of the application to identify and resolve any remaining bugs.
 -  
 ---
 
