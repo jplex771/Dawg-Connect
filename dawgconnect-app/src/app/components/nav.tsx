@@ -14,7 +14,7 @@ export default function Nav() {
     const { isLoggedIn, isLoading, user, logout } = useSessionContext();
     const pathname = usePathname();
     const router = useRouter()
-    
+
     const isAtHome = pathname === "/pages/home"
 
     const handleLogout = () => {
@@ -36,19 +36,19 @@ export default function Nav() {
                     <span className="text-lg font-semibold tracking-tight">DawgConnect</span>
                 </Link>
                 <ul className="flex list-none flex-wrap items-center justify-end gap-1 text-sm sm:gap-2 sm:text-base">
-                    {!isAtHome &&
-                        <Button
-                            handleClick={() => router.push("/pages/home")}
-                            text="Home"
-                            variant="quiet"
-                        />
-                    }
                     {/* Wait for the session check so the buttons don't flicker */}
                     {isLoading ? null : isLoggedIn ? (
                         <>
                             <li className="px-2 text-stone-600">
                                 Welcome, <span className="font-semibold text-stone-900">{user?.username ?? user?.email}</span>
                             </li>
+                            {!isAtHome &&
+                                <Button
+                                    handleClick={() => router.push("/pages/home")}
+                                    text="Home"
+                                    variant="quiet"
+                                />
+                            }
                             <Button
                                 handleClick={handleLogout}
                                 text="Log out"
@@ -57,6 +57,13 @@ export default function Nav() {
                         </>
                     ) : (
                         <>
+                            {!isAtHome &&
+                                <Button
+                                    handleClick={() => router.push("/pages/home")}
+                                    text="Home"
+                                    variant="quiet"
+                                />
+                            }
                             <Button
                                 handleClick={() => router.push("/pages/authorize/login")}
                                 text="Sign in"

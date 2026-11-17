@@ -20,8 +20,8 @@ export default function Post({ post }: { post: PostData }) {
     const postDetailsUrl = `/pages/postDetails/${post.id}`;
 
     return (
-        <Card className="transition hover:-translate-y-1 hover:shadow-md">
-            <Link href={postDetailsUrl}>
+        <Card className="flex h-full flex-col transition hover:-translate-y-1 hover:shadow-md">
+            <Link href={postDetailsUrl} className="flex flex-1 flex-col">
                 <div className="relative">
                     <Image
                         src={post.image}
@@ -36,7 +36,7 @@ export default function Post({ post }: { post: PostData }) {
                     </span>
                 </div>
 
-                <div className="flex flex-col gap-3 p-5">
+                <div className="flex flex-1 flex-col gap-3 p-5">
                     <div className="flex items-center gap-2 text-sm text-stone-500">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9e2a3f] text-xs font-semibold text-white">
                             {post.author !== undefined
@@ -47,20 +47,21 @@ export default function Post({ post }: { post: PostData }) {
                         {post.author}
                     </div>
 
-                    <h2 className="font-serif text-xl leading-snug text-stone-900">
+                    <h2 className="line-clamp-2 font-serif text-xl leading-snug text-stone-900">
                         {post.title}
                     </h2>
 
-                    <p className="line-clamp-3 min-h-[5.5rem] text-sm text-stone-600">
+                    <p className="line-clamp-3 text-sm text-stone-600">
                         {post.description}
                     </p>
 
-                    <p className="text-xs text-stone-400">
+                    <p className="mt-auto text-xs text-stone-400">
                         {post.topic}
                     </p>
                 </div>
             </Link>
 
+            {/* Outside the Link so voting doesn't open the post */}
             <PostVoting postId={post.id} />
         </Card>
     );
