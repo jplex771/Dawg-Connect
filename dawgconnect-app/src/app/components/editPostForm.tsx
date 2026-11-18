@@ -34,7 +34,6 @@ type EditPostFormProp = {
 export default function EditPostForm({ id }: EditPostFormProp) {
     const router = useRouter();
     const [postUpdate, setPostUpdate] = useState<PostData>(emptyPost);
-    //const [currentPost, setCurrentPost] = useState(null);
     const [video, setVideo] = useState<YouTubeVideo | null>(null); // optional YouTube video
     const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
     const [formError, setFormError] = useState(""); // message for the whole form

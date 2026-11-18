@@ -34,6 +34,13 @@ export default function Post({ post }: { post: PostData }) {
                     <span className="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#ba0c2f]">
                         {post.course}
                     </span>
+                    <Image 
+                        src={`/images/icons/${post.topic}.svg`}
+                        alt={post.topic}
+                        width={50}
+                        height={50}
+                        className="absolute right-4 top-4"
+                    />
                 </div>
 
                 <div className="flex flex-1 flex-col gap-3 p-5">

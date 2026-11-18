@@ -13,13 +13,13 @@ export const topics = ["Biological Sciences", "Business", "Computer Science", "E
 
 // Posts with a YouTube video use its thumbnail; the rest get a picture for their topic
 export const topicImages: Record<string, string> = {
+  "Biological Sciences": "/images/posts/post-bg-green.png",
+  "Business": "/images/posts/post-bg-grey.png",
   "Computer Science": "/images/posts/post-bg-grey.png",
+  "Engineering": "/images/posts/post-bg-dblue.png",
   "English": "/images/posts/post-bg-red.png",
   "Math Help": "/images/posts/post-bg-dblue.png",
-  "Engineering": "/images/posts/post-bg-dblue.png",
-  "Biological Sciences": "/images/posts/post-bg-green.png",
   "Social Studies": "/images/posts/post-bg-gold.png",
-  "Business": "/images/posts/post-bg-grey.png",
   "World Languages": "/images/posts/post-bg-red.png"
 };
 const defaultImage = "/images/posts/post-bg-red.png";

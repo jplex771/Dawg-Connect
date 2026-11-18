@@ -125,6 +125,13 @@ function PostDetails() {
                         <span className="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#ba0c2f]">
                             {postInfo.course}
                         </span>
+                        <Image 
+                            src={`/images/icons/${postInfo.topic}.svg`}
+                            alt={postInfo.topic}
+                            width={50}
+                            height={50}
+                            className="absolute right-4 top-4"
+                        />
                     </div>
 
                     <div className="flex justify-between">
