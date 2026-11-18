@@ -1,5 +1,5 @@
-// Defines what each post is rendered as: cover image, course tag, author, title, and content
-// (inside a Card, which supplies the box around it)
+
+// Defines what each post is rendered as: cover image, course tag, author, title, and content.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +7,6 @@ import { PostData } from "../lib/postUtilities";
 import Card from "./card";
 import PostVoting from "./postVoting";
 
-// "Maya Thompson" -> "MT"
 export function getInitials(name: string) {
     return name
         .split(" ")
@@ -16,7 +15,13 @@ export function getInitials(name: string) {
         .toUpperCase();
 }
 
-export default function Post({ post }: { post: PostData }) {
+export default function Post({
+    post,
+    commentCount = 0
+}: {
+    post: PostData;
+    commentCount?: number;
+}) {
     const postDetailsUrl = `/pages/postDetails/${post.id}`;
 
     return (
@@ -34,7 +39,8 @@ export default function Post({ post }: { post: PostData }) {
                     <span className="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#ba0c2f]">
                         {post.course}
                     </span>
-                    <Image 
+
+                    <Image
                         src={`/images/icons/${post.topic}.svg`}
                         alt={post.topic}
                         width={50}
@@ -68,8 +74,15 @@ export default function Post({ post }: { post: PostData }) {
                 </div>
             </Link>
 
-            {/* Outside the Link so voting doesn't open the post */}
+            {/* Voting stays outside the Link so it does not open the post */}
             <PostVoting postId={post.id} />
+
+            {/* Comment count */}
+            <div className="flex items-center gap-2 px-5 pb-4 text-sm text-stone-500">
+                <span>
+                    {commentCount} {commentCount === 1 ? "comment" : "comments"}
+                </span>
+            </div>
         </Card>
     );
 }

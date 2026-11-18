@@ -12,6 +12,7 @@ import Image from "next/image"
 import { useSession } from "next-auth/react"
 import { SessionProvider } from "next-auth/react"
 import PostVoting from "@/src/app/components/postVoting"
+import Comments from "@/src/app/components/comments"
 
 export default function PostDetailsPage() {
     return (
@@ -125,7 +126,8 @@ function PostDetails() {
                         <span className="absolute left-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[#ba0c2f]">
                             {postInfo.course}
                         </span>
-                        <Image 
+
+                        <Image
                             src={`/images/icons/${postInfo.topic}.svg`}
                             alt={postInfo.topic}
                             width={50}
@@ -189,6 +191,10 @@ function PostDetails() {
                             </div>
                             : null}
                     </div>
+
+                    {/* Comments underneath the entire post */}
+                    <Comments postId={postInfo.id} />
+
                 </Card>
             </div>
         </>
