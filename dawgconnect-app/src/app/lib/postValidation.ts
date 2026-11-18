@@ -11,6 +11,9 @@ type TextFields = {
   description: string;
 };
 
+// The text fields that can be generated for a new post before a video is picked.
+export type PostDraft = TextFields;
+
 export type PostInput = TextFields & {
   videoId: string | null; // YouTube video id, or null for no video
 };

@@ -4,12 +4,13 @@
 
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import type { PostErrors } from "@app/lib/postValidation";
+import type { PostDraft, PostErrors } from "@app/lib/postValidation";
 import type { YouTubeVideo } from "@app/lib/youtube";
 import VideoPicker from "@app/components/videoPicker";
+import AIPostAssistant from "@app/components/aiPostAssistant";
 
 // Field names match what the API expects
-const emptyPost = {
+const emptyPost: PostDraft = {
   title: "",
   course: "",
   topic: "",
@@ -30,10 +31,17 @@ export default function AddPostForm() {
   const [fieldErrors, setFieldErrors] = useState<PostErrors>({}); // one message per invalid field
   const [formError, setFormError] = useState(""); // message for the whole form
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPublished, setIsPublished] = useState<boolean>(false);
 
   // One handler for every field: the input's name tells us which value to update
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setNewPost({ ...newPost, [e.target.name]: e.target.value });
+  }
+
+  function applyAIDraft(draft: PostDraft) {
+    setNewPost(draft);
+    setFieldErrors({});
+    setFormError("");
   }
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
@@ -53,6 +61,7 @@ export default function AddPostForm() {
       if (response.ok) {
         setNewPost(emptyPost); // clear the form
         setVideo(null);
+        setIsPublished(true); // clear AI drafter
         router.push("/pages/home");
         return;
       }
@@ -155,6 +164,11 @@ export default function AddPostForm() {
       >
         {isSubmitting ? "Publishing…" : "Publish post →"}
       </button>
+
+      <AIPostAssistant 
+        onDraft={applyAIDraft}
+        published={isPublished}
+         />
     </form>
   );
 }
