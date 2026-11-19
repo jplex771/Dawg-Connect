@@ -109,14 +109,26 @@ export default function HomePage() {
                         </h1>
                     </div>
                     
-                    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    {isLoggedIn && (
+                        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                         <FilterButton
                             selectedTopics={selectedTopics}
                             onSelectedTopicsChange={setSelectedTopics}
                         />
                         <PostButton />
                     </div>
+                    )}
+                    {!isLoggedIn && (
+                        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                        <PostButton />
+                        <FilterButton
+                            selectedTopics={selectedTopics}
+                            onSelectedTopicsChange={setSelectedTopics}
+                        />
+                    </div>
+                    )}
                 </header>
+                    
 
                 {isLoading && (
                     <p className="mt-10 text-stone-500">Loading posts…</p>
