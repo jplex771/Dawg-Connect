@@ -8,14 +8,19 @@ import { PostData } from "../../lib/postUtilities";
 import PostButton from "../../components/postButton";
 import { useSessionContext } from "../../context/session-provider";
 import { ApiPost, toPostData } from "../../lib/postUtilities";
+import FilterButton from "../../components/filterButton";
 
 export default function HomePage() {
     const { isLoggedIn, updateCurrentPage, user } = useSessionContext();
 
     const [posts, setPosts] = useState<PostData[]>([]);
+    const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
     const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
+    const filteredPosts = selectedTopics.length === 0
+        ? posts
+        : posts.filter((post) => selectedTopics.includes(post.topic));
 
     useEffect(() => {
         updateCurrentPage("home");
@@ -103,8 +108,14 @@ export default function HomePage() {
                                 : "Discover what Dawgs are learning."}
                         </h1>
                     </div>
-
-                    <PostButton />
+                    
+                    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                        <FilterButton
+                            selectedTopics={selectedTopics}
+                            onSelectedTopicsChange={setSelectedTopics}
+                        />
+                        <PostButton />
+                    </div>
                 </header>
 
                 {isLoading && (
@@ -126,8 +137,14 @@ export default function HomePage() {
                     </p>
                 )}
 
+                {!isLoading && !error && posts.length > 0 && filteredPosts.length === 0 && (
+                    <p className="mt-10 text-stone-500">
+                        No posts match the selected topics.
+                    </p>
+                )}
+
                 <section className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {posts.map((post) => (
+                    {filteredPosts.map((post) => (
                         <Post
                             key={post.id}
                             post={post}
